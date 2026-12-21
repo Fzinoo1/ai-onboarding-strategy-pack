@@ -46,30 +46,4 @@ The FCA requires banks to publish these, which makes them the closest thing to a
 
 ## Fred's own walkthrough notes
 
-> **To be completed by Fred.** Empty on purpose. Nothing below comes from public sources, and nothing in the rest of this pack relies on it.
-
-### App 1
-
-- App and version:
-- Date and phone used:
-- Number of screens before a decision:
-- Time from first screen to decision:
-- What was asked for, in order:
-- Where I hesitated or had to retry:
-- What the app said when something went wrong:
-- Other routes offered:
-- One thing worth copying:
-- One thing to avoid:
-
-### App 2
-
-- App and version:
-- Date and phone used:
-- Number of screens before a decision:
-- Time from first screen to decision:
-- What was asked for, in order:
-- Where I hesitated or had to retry:
-- What the app said when something went wrong:
-- Other routes offered:
-- One thing worth copying:
-- One thing to avoid:
+> **Planned, not done yet.** I intend to open accounts with two of these apps and record what happens at each step. Until then, nothing in this pack rests on first-hand testing.

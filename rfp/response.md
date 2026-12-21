@@ -10,7 +10,7 @@ You asked where AI should change onboarding. Your own figures suggest a sharper 
 
 Four in five manual reviews end in approval (invented). You also lose 36,864 people a year who give up before a decision or during review, against 5,376 you decline (all invented). Some of the leavers will be fraudsters. I doubt that most are.
 
-My starting view is that AI should help people through the checks and help your reviewers decide faster, while refusals stay with a person. Before any of that, I expect you can gain a good deal by rewriting error messages and removing old rules. I will tell you if your data shows I am wrong.
+My starting view is that AI should help people through the checks and help your reviewers decide faster, and that AI should never refuse anyone. Before any of that, I expect you can gain a good deal by rewriting error messages and removing old rules. I will tell you if your data shows I am wrong.
 
 ## 2. Approach
 

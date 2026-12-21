@@ -8,7 +8,7 @@ UK banks have worked hard to make opening an account quick. For most customers t
 
 So speed for the easy cases is no longer a reason to choose one bank over another. I think the next contest is about the people who fail the first automatic check: the woman whose licence photo is eight years old, the student with no bills in his name, the man whose hands shake when he holds a phone. Most of them are honest. Today they get the slowest and least helpful part of the process.
 
-My position has two halves. Banks should use AI freely to help people get through the checks, and to help staff decide faster. They should not let AI refuse anyone. A refusal should come from a named person who has looked at the case.
+My position has two halves. Banks should use AI freely to help people get through the checks, and to help staff decide faster. They should not let AI refuse anyone. A plain rule can turn down a clear-cut case, such as someone under the minimum age, as long as they can ask for a person to look. Every other refusal should come from a named person who has looked at the case.
 
 ## What the published figures leave out
 
@@ -34,9 +34,9 @@ Money laundering rules explain some of this. A bank must identify each customer 
 
 The best evidence I found has little to do with clever technology. Monzo worked with people who face accessibility barriers to improve the feedback it gives while a customer records an identity video [S27]. Errors fell by 73% [S27]. Monzo does not say that AI was involved [S27], and that is worth dwelling on. The gain came from telling people clearly what to fix.
 
-AI can take that further. It can notice glare on a licence before the customer presses the button, say so in plain words, and offer another way when the third attempt fails. Compare that with being told to "please keep trying" [S32], or learning that without a video you cannot open an account at all [S25].
+AI can take that further. It can notice glare on a licence before the customer presses the button, say so in plain words, and offer another way when the third attempt fails. Compare that with being told to "please keep trying" [S32], or learning that without a video you cannot open an account at all [S25]. Monzo does accept written words or sign language in that video [S25], which helps some people and still leaves out anyone who cannot record one.
 
-The stakes are higher for some groups. The FCA found that 0.9 million UK adults had no current account in 2024, and 17% of them believed they lacked the documents or would be turned down [S18]. Another 2.3 million adults had accessibility needs when dealing with financial firms [S18]. The FCA expects banks to explain how to use non-standard ID and to encourage people to do so [S17].
+The stakes are higher for some groups. The FCA found that 0.9 million UK adults had no current account in 2024, and 17% of them believed they lacked the documents or would be turned down [S18]. Most people without an account (66%) did not want one [S18], so this is a small group, but it is one a bank can help. Another 2.3 million adults had accessibility needs when dealing with financial firms [S18]. The FCA expects banks to explain how to use non-standard ID and to encourage people to do so [S17].
 
 An AI system tuned only to stop fraud will make life worse for these people, because unusual cases look risky to a model trained on usual ones. A system tuned to help them finish will find some of the bank's most loyal future customers. That last sentence is my belief, and I have no figure to prove it.
 
@@ -92,7 +92,7 @@ I would change my mind on one condition: published evidence that automated refus
 2. **Fix the words first.** Rewrite the instructions and error messages before buying anything.
 3. **Remove old rules.** Look for review rules that nearly always end in approval, and ask whether each is still needed.
 4. **Then use AI in two places:** beside the customer as they take the photo, and beside the reviewer as they read the case.
-5. **Put refusals in writing as a human decision,** with a named owner.
+5. **Write down that AI never refuses anyone,** and name the person who owns that policy.
 6. **Publish the missing number.** Tell customers how long the difficult cases take. I found no bank in my comparison doing this. The first to do it will have to get good at it.
 
 The FCA has said it will not write new rules for AI, and that existing duties apply [S1]. That leaves each bank to decide what kind of gatekeeper it wants to be. My advice is to let the machine hold the door open, and to make sure a person is standing there when it closes.

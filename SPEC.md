@@ -80,7 +80,7 @@ Built in this order. "Done when" is the test each must pass.
 | # | File | Contents | Done when |
 |---|---|---|---|
 | 1 | `research/sources.md` | Numbered source list in the format above | Every URL has been opened and every claim matched to its page |
-| 2 | `research/onboarding-comparison.md` | One table across five apps: eligibility, documents, face check, stated time to open, what happens if checks fail, non-app routes. Short notes on each app and what differs | Every cell has a source or says "not found in public sources". "Fred's own walkthrough notes" is present and empty, with two blank templates |
+| 2 | `research/onboarding-comparison.md` | One table across five apps: eligibility, documents, face check, stated time to open, what happens if checks fail, non-app routes. Short notes on each app and what differs | Every cell has a source or says "not found in public sources". "Fred's own walkthrough notes" is present and clearly marked as not done yet |
 | 3 | `pov/point-of-view.md` | The argument in section 5, about 2,000 words | 1,800 to 2,200 words, a clear position, the strongest counter-argument answered, sources cited by number |
 | 4 | `strategy/opportunity-map.md` | Ten opportunities, scored and ranked | Each score has a written reason, and at least two show plain rules beating AI |
 | 5 | `strategy/target-operating-model.md` | Owners, decisions kept with people, controls, 12-month roadmap | Each decision and control has one named role; each phase has an exit test |

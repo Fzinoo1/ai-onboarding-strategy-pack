@@ -286,9 +286,10 @@ Claims taken from it:
 
 1. 0.9 million UK adults had no current account. Quote: "from 1.1 million in May 2022 to 0.9 million in May 2024"
 2. 17% of them believed they lacked documents or would not be accepted. Quote: "believed they lacked the required documentation or would not be accepted (17%)"
-3. 1.2 million adults were digitally excluded. Quote: "1.2 million adults (2%) were digitally excluded"
-4. 2.3 million adults had accessibility requirements for dealing with providers. Quote: "2.3 million adults (4%) had specific accessibility requirements"
-5. 9.7 million adults regularly used a branch. Quote: "9.7 million (18%) adults regularly used a branch"
+3. Most adults without a current account did not want one. Quote: "the majority (66%) did not want one"
+4. 1.2 million adults were digitally excluded. Quote: "1.2 million adults (2%) were digitally excluded"
+5. 2.3 million adults had accessibility requirements for dealing with providers. Quote: "2.3 million adults (4%) had specific accessibility requirements"
+6. 9.7 million adults regularly used a branch. Quote: "9.7 million (18%) adults regularly used a branch"
 
 ## S19. UK financial sanctions: general guidance
 

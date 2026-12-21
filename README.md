@@ -2,7 +2,7 @@
 
 A worked consulting example: how I would advise a UK retail bank on where AI should change the way it opens accounts and checks identity, and where it should not.
 
-**The answer in one line:** use AI to help honest customers through the checks and to help staff decide faster, and keep a person in charge of every refusal.
+**The answer in one line:** use AI to help honest customers through the checks and to help staff decide faster, and never let AI refuse anyone.
 
 ## Please read this first
 
@@ -47,7 +47,7 @@ This is a sample of my thinking. Nobody commissioned it or paid for it. "Northga
 ## Limits
 
 - Bank pages were read on 21 December 2026 and will change.
-- A bank's own page shows what it says it does. I did not test the apps for the comparison. The section for my own walkthroughs is still empty.
+- A bank's own page shows what it says it does. I have not tested the apps myself yet. Walkthroughs of two of them are planned.
 - This is not legal or regulatory advice.
 - I used Claude, an AI assistant, to help research, draft and check this pack.
 

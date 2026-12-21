@@ -30,7 +30,7 @@ Good practice noted by the FCA includes making the senior manager for the busine
 
 | Decision | What AI may do | Who decides |
 |---|---|---|
-| Refuse an application | Gather facts | Trained reviewer |
+| Refuse an application, other than on a plain eligibility rule | Gather facts | Trained reviewer |
 | Approve a case sent to review | Summarise the evidence | Trained reviewer |
 | Approve a simple case that passes every rule | Read the document, match the face | Rules, with a person on request |
 | Close a possible sanctions match | Set the order of alerts, later on | Sanctions analyst |
