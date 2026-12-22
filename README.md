@@ -4,6 +4,8 @@ A worked consulting example: how I would advise a UK retail bank on where AI sho
 
 **The answer in one line:** use AI to help honest customers through the checks and to help staff decide faster, and never let AI refuse anyone.
 
+**[View it as a website](https://fzinoo1.github.io/ai-onboarding-strategy-pack/)**, with the slides, every document and the evidence behind each source number.
+
 ## Please read this first
 
 This is a sample of my thinking. Nobody commissioned it or paid for it. "Northgate Bank" does not exist, and it is not based on or connected to any real organisation, including any with a similar name. None of the banks named here took part, saw it or approved it.
