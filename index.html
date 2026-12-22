@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in bank onboarding: a worked consulting example | Fredrick Ilesanmi</title>
+<meta name="description" content="Where AI should and should not change how a UK bank opens accounts. A worked example for a fictional bank, with real, sourced market facts.">
+<meta property="og:title" content="AI in bank onboarding: a worked consulting example">
+<meta property="og:description" content="Twelve slides, a point of view and a 12-month plan for a fictional UK bank, with every market fact sourced.">
+<meta property="og:image" content="https://fzinoo1.github.io/ai-onboarding-strategy-pack/slides/01.webp">
+<style>
+:root{color-scheme:dark;--bg:#0d1714;--panel:#14231e;--line:#29413a;--text:#e8f0ec;--soft:#a9beb5;--green:#6fc7ab;--amber:#e9ae55;--head:Cambria,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance;font-variant-numeric:lining-nums}
+a{color:var(--green)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding-left:20px;padding-right:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:8px;z-index:9}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:22px;align-items:center;min-height:54px}
+nav a{color:var(--text);text-decoration:none}nav a:hover{color:var(--green)}nav b{margin-right:auto;font-family:var(--head)}
+header{padding-top:52px;padding-bottom:28px}h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 16px;max-width:19ch}
+.lead{font-size:1.2rem;max-width:62ch;margin:0 0 20px}
+.note{border:1px solid var(--amber);border-radius:8px;padding:12px 16px;max-width:75ch}
+section{padding-top:30px;padding-bottom:30px}h2{font-size:1.8rem;margin:0 0 14px}
+.btn{display:inline-block;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 15px;text-decoration:none;min-height:44px}
+.btn:hover{border-color:var(--green)}.main{background:#1f7a63;border-color:#1f7a63}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+#stage{background:#000;border-radius:10px;overflow:hidden}
+#stage img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+#stage:fullscreen{display:grid;place-items:center;border-radius:0}#stage:fullscreen img{width:100vw;height:100vh}
+#count{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+#thumbs{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+#thumbs button{padding:0;border:2px solid transparent;border-radius:5px;background:none;overflow:hidden;line-height:0}
+#thumbs img{width:100%}#thumbs [aria-current=true]{border-color:var(--amber)}
+#notes{color:var(--soft);max-width:80ch;min-height:3.2em}
+#ppt iframe{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:10px;background:#fff}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#tabs [aria-selected=true]{background:#1f7a63;border-color:#1f7a63}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px clamp(16px,4vw,46px)}
+.doc>p,.doc>ul,.doc>ol,.doc>blockquote{max-width:74ch}.doc h1{font-size:2rem;max-width:none;margin-top:0}.doc h2{font-size:1.45rem;margin:34px 0 10px}.doc h3{font-size:1.15rem;margin:24px 0 8px}
+.doc blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--amber)}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:.94rem;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#1b3029}
+code{color:var(--green);overflow-wrap:anywhere}a{overflow-wrap:anywhere}
+.cite{white-space:nowrap}dialog{background:var(--panel);color:var(--text);border:1px solid var(--green);border-radius:12px;max-width:680px;width:calc(100% - 32px);padding:22px 26px;max-height:82vh}
+dialog::backdrop{background:#000a}dialog h2{font-size:1.3rem}
+footer{border-top:1px solid var(--line);color:var(--soft);padding:26px 0 40px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:700px){#thumbs{grid-template-columns:repeat(6,1fr)}nav b{display:none}header{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#slides">Skip to the slides</a>
+<nav aria-label="Main"><div class="wrap"><b>Fredrick Ilesanmi</b><a href="#slides">Slides</a><a href="#read">Documents</a><a href="https://github.com/Fzinoo1/ai-onboarding-strategy-pack">GitHub</a></div></nav>
+<header class="wrap">
+<h1>Where AI belongs in opening a bank account</h1>
+<p class="lead">Use AI to help honest customers through the checks and to help staff decide faster, and never let AI refuse anyone. This is a worked example of how I would advise a UK retail bank.</p>
+<p class="note"><strong>Northgate Bank is fictional and all its figures are invented.</strong> The market facts are real, and each has a source number. Nobody commissioned or paid for this work, and none of the banks named took part.</p>
+</header>
+<main>
+<section id="slides" class="wrap" aria-labelledby="sh">
+<h2 id="sh">The argument in 12 slides</h2>
+<div id="stage"><img id="slide" src="slides/01.webp" alt=""></div>
+<div class="row"><button class="btn" id="prev">Previous</button><span id="count" aria-live="polite">1 of 12</span><button class="btn main" id="next">Next</button><button class="btn" id="full">Full screen</button><a class="btn" href="deck/northgate-ai-onboarding.pdf" target="_blank" rel="noopener">Open the PDF</a><button class="btn" id="pptbtn" aria-expanded="false" aria-controls="ppt">View in PowerPoint</button><a class="btn" href="deck/northgate-ai-onboarding.pptx" download>Download PowerPoint</a></div>
+<div id="thumbs"></div>
+<p id="notes"></p>
+<div id="ppt" hidden><p>This is Microsoft's online PowerPoint viewer. If it does not load, use the download button above.</p></div>
+</section>
+<section id="read" class="wrap" aria-labelledby="rh">
+<h2 id="rh">Read the documents</h2>
+<p>Select a source number, such as S7, to see the evidence behind a claim.</p>
+<div id="tabs" role="tablist" aria-label="Documents"><button class="btn" role="tab" id="tab-pov" data-doc="pov" aria-controls="doc-pov">Point of view</button><button class="btn" role="tab" id="tab-map" data-doc="map" aria-controls="doc-map">Opportunity map</button><button class="btn" role="tab" id="tab-model" data-doc="model" aria-controls="doc-model">Operating model</button><button class="btn" role="tab" id="tab-compare" data-doc="compare" aria-controls="doc-compare">App comparison</button><button class="btn" role="tab" id="tab-rfp" data-doc="rfp" aria-controls="doc-rfp">Mock RFP</button><button class="btn" role="tab" id="tab-response" data-doc="response" aria-controls="doc-response">My response</button><button class="btn" role="tab" id="tab-workshop" data-doc="workshop" aria-controls="doc-workshop">Workshop plan</button><button class="btn" role="tab" id="tab-sources" data-doc="sources" aria-controls="doc-sources">Sources</button></div>
+<article class="doc" role="tabpanel" id="doc-pov" aria-labelledby="tab-pov"><h1>Use AI to let people in, and keep people in charge of turning them away</h1>
+<p><em>Fredrick Ilesanmi, December 2026. An independent point of view, not commissioned by anyone. Numbers in brackets refer to <a href="#doc-sources">sources.md</a>.</em></p>
+<h2>The argument</h2>
+<p>UK banks have worked hard to make opening an account quick. For most customers they have succeeded. Starling and Chase UK both say that 96% of customers get an account number the same day [<a class="cite" href="#doc-sources" data-s="31">S31</a>, <a class="cite" href="#doc-sources" data-s="34">S34</a>]. Monzo says 94% and Barclays 92% [<a class="cite" href="#doc-sources" data-s="26">S26</a>, <a class="cite" href="#doc-sources" data-s="38">S38</a>].</p>
+<p>So speed for the easy cases is no longer a reason to choose one bank over another. I think the next contest is about the people who fail the first automatic check: the woman whose licence photo is eight years old, the student with no bills in his name, the man whose hands shake when he holds a phone. Most of them are honest. Today they get the slowest and least helpful part of the process.</p>
+<p>My position has two halves. Banks should use AI freely to help people get through the checks, and to help staff decide faster. They should not let AI refuse anyone. A plain rule can turn down a clear-cut case, such as someone under the minimum age, as long as they can ask for a person to look. Every other refusal should come from a named person who has looked at the case.</p>
+<h2>What the published figures leave out</h2>
+<p>The speed figures above are useful because the FCA makes banks publish them [<a class="cite" href="#doc-sources" data-s="43">S43</a>]. Read the small print, though. Monzo's figures run from the point where it has received everything it asks for, "in a case where we don't need any further information or documents" [<a class="cite" href="#doc-sources" data-s="26">S26</a>]. The other banks' pages work on much the same basis [<a class="cite" href="#doc-sources" data-s="31">S31</a>, <a class="cite" href="#doc-sources" data-s="34">S34</a>, <a class="cite" href="#doc-sources" data-s="38">S38</a>, <a class="cite" href="#doc-sources" data-s="43">S43</a>].</p>
+<p>The person who was asked for another document is therefore missing from the number. So is the person who gave up. I found no figure from any of the five banks I looked at for how many applicants fall into either group.</p>
+<p>The tail gives a clue. Barclays opens 92% of accounts the same day but needs 11 days to reach 99% [<a class="cite" href="#doc-sources" data-s="38">S38</a>]. Chase needs six [<a class="cite" href="#doc-sources" data-s="34">S34</a>]. Between "same day" and "99%" there are real people waiting, and those are the simple cases with complete paperwork.</p>
+<p>Money laundering rules explain some of this. A bank must identify each customer and verify that identity [<a class="cite" href="#doc-sources" data-s="4">S4</a>]. If it cannot finish the checks, it must not start the relationship [<a class="cite" href="#doc-sources" data-s="5">S5</a>]. Nobody can design those duties away, and AI does not soften them.</p>
+<h2>What AI is changing</h2>
+<p><strong>The attack has improved.</strong> Cifas, the fraud prevention body, recorded nearly 130,000 identity fraud cases in the first half of 2026, up 9% on a year earlier [<a class="cite" href="#doc-sources" data-s="21">S21</a>]. Bank accounts and plastic cards were the main targets [<a class="cite" href="#doc-sources" data-s="21">S21</a>]. Cifas says AI lets criminals produce convincing fake documents and invented identities "at speed and scale" [<a class="cite" href="#doc-sources" data-s="22">S22</a>]. Those figures count cases reported by its members, so they show a direction more than a total. The direction is clear enough. A photo of a passport proves less than it did five years ago.</p>
+<p><strong>The defence has improved too.</strong> NatWest Group says a new AI-based ID process for about one million business customers looks for altered documents and compares faces, and cut the time taken from days to minutes [<a class="cite" href="#doc-sources" data-s="45">S45</a>]. Monzo says a machine learning method raised its fraud detection rate by about 30% [<a class="cite" href="#doc-sources" data-s="27">S27</a>]. These are the banks' own claims, and neither describes personal account opening. They do show where the money is going.</p>
+<p><strong>Nearly everyone has started.</strong> In the 2026 survey by the Bank of England and the FCA, 86% of the 196 firms that replied use AI, and so does every UK bank that replied [<a class="cite" href="#doc-sources" data-s="3">S3</a>]. Having AI will not set a bank apart.</p>
+<p><strong>Firms are cautious about handing over decisions.</strong> In the same survey, no more than 9% of firms expected AI agents to approve or decline customer outcomes, even counting plans for the next year [<a class="cite" href="#doc-sources" data-s="3">S3</a>]. I think that caution is right, and I would write it into policy.</p>
+<h2>What it means for customers</h2>
+<p>The best evidence I found has little to do with clever technology. Monzo worked with people who face accessibility barriers to improve the feedback it gives while a customer records an identity video [<a class="cite" href="#doc-sources" data-s="27">S27</a>]. Errors fell by 73% [<a class="cite" href="#doc-sources" data-s="27">S27</a>]. Monzo does not say that AI was involved [<a class="cite" href="#doc-sources" data-s="27">S27</a>], and that is worth dwelling on. The gain came from telling people clearly what to fix.</p>
+<p>AI can take that further. It can notice glare on a licence before the customer presses the button, say so in plain words, and offer another way when the third attempt fails. Compare that with being told to "please keep trying" [<a class="cite" href="#doc-sources" data-s="32">S32</a>], or learning that without a video you cannot open an account at all [<a class="cite" href="#doc-sources" data-s="25">S25</a>]. Monzo does accept written words or sign language in that video [<a class="cite" href="#doc-sources" data-s="25">S25</a>], which helps some people and still leaves out anyone who cannot record one.</p>
+<p>The stakes are higher for some groups. The FCA found that 0.9 million UK adults had no current account in 2024, and 17% of them believed they lacked the documents or would be turned down [<a class="cite" href="#doc-sources" data-s="18">S18</a>]. Most people without an account (66%) did not want one [<a class="cite" href="#doc-sources" data-s="18">S18</a>], so this is a small group, but it is one a bank can help. Another 2.3 million adults had accessibility needs when dealing with financial firms [<a class="cite" href="#doc-sources" data-s="18">S18</a>]. The FCA expects banks to explain how to use non-standard ID and to encourage people to do so [<a class="cite" href="#doc-sources" data-s="17">S17</a>].</p>
+<p>An AI system tuned only to stop fraud will make life worse for these people, because unusual cases look risky to a model trained on usual ones. A system tuned to help them finish will find some of the bank's most loyal future customers. That last sentence is my belief, and I have no figure to prove it.</p>
+<h2>What it means for competition</h2>
+<p>People do move banks. There were 1.36 million switches through the Current Account Switch Service in the year to September 2026 [<a class="cite" href="#doc-sources" data-s="23">S23</a>]. Between April and June, the biggest net winners were Nationwide, Barclays and NatWest, followed by Monzo [<a class="cite" href="#doc-sources" data-s="23">S23</a>]. At least two of those four, Barclays and NatWest, offer help in a branch [<a class="cite" href="#doc-sources" data-s="35">S35</a>, <a class="cite" href="#doc-sources" data-s="41">S41</a>]. I would not claim that branches caused it, since cash offers and interest rates matter as well. It does undercut the idea that the slickest app always wins.</p>
+<p>I expect three things to follow.</p>
+<p>First, the basic check becomes something banks buy. Government guidance issued in February 2026 confirms that a bank can use a certified and registered digital identity service to verify a person under the money laundering rules [<a class="cite" href="#doc-sources" data-s="7">S7</a>]. When every bank can buy the same check, nobody wins by having it.</p>
+<p>Second, the advantage moves to what happens around the check. That means how well the app explains a problem, how quickly a person picks it up, and whether that person can see what has already been tried.</p>
+<p>Third, banks with branches hold a card they have undervalued. NatWest and Barclays can both send a stuck applicant to a human being [<a class="cite" href="#doc-sources" data-s="35">S35</a>, <a class="cite" href="#doc-sources" data-s="41">S41</a>]. Banks without branches, such as Monzo and Chase UK [<a class="cite" href="#doc-sources" data-s="14">S14</a>, <a class="cite" href="#doc-sources" data-s="34">S34</a>], cannot, so they will need to match it with people on video or phone. A bank that joins a good app to a good human route should beat one that has only the app.</p>
+<h2>Where AI should not be used</h2>
+<p><strong>Refusing a customer.</strong> The law has made automated decisions easier to use [<a class="cite" href="#doc-sources" data-s="46">S46</a>], so this is a choice as much as a duty. Since February 2026, a significant decision made without meaningful human involvement needs safeguards, including a way to get a person to look again and a way to contest it [<a class="cite" href="#doc-sources" data-s="8">S8</a>]. The ICO lists bank account access among the areas where a decision may be significant [<a class="cite" href="#doc-sources" data-s="9">S9</a>]. A bank could refuse by machine and offer an appeal. I would not, because I think the people most likely to be refused wrongly are also the least likely to appeal.</p>
+<p><strong>Clearing or confirming a sanctions match.</strong> Government guidance is plain that a matching name does not mean a matching person [<a class="cite" href="#doc-sources" data-s="19">S19</a>]. AI can put the alerts in a sensible order. A trained person should close each one.</p>
+<p><strong>Deciding whether to report suspicion.</strong> Suspicious activity reports alert law enforcement to possible money laundering [<a class="cite" href="#doc-sources" data-s="20">S20</a>]. That judgement belongs to the bank's trained staff, who have to be able to explain it.</p>
+<p><strong>Being the only door.</strong> Face matching always has some error, and the ICO notes that some biometric systems have been shown to be biased by race, gender and age [<a class="cite" href="#doc-sources" data-s="12">S12</a>]. If a bank relies on consent to use someone's face, it has to offer another route [<a class="cite" href="#doc-sources" data-s="11">S11</a>]. A second route is good service in any case.</p>
+<p><strong>Replacing a rule that already works.</strong> Is the applicant 18? Do they live in the UK? Is this person on a list that calls for extra checks? These have answers. A model that is right 99% of the time is worse than a rule that is right every time, and much harder to explain.</p>
+<h2>Two warnings from recent history</h2>
+<p>It would be easy to read all this as a case for opening accounts faster. The record argues for care.</p>
+<p>In July 2025 the FCA fined Monzo £21.1 million for weak financial crime controls between 2018 and 2020, and named onboarding as one of the failings [<a class="cite" href="#doc-sources" data-s="13">S13</a>]. The notice says that collecting less information made opening accounts easier, but left the bank without enough knowledge of its customers [<a class="cite" href="#doc-sources" data-s="14">S14</a>]. Monzo has since completed a programme to fix this [<a class="cite" href="#doc-sources" data-s="13">S13</a>].</p>
+<p>Starling's case, from 2024, is the one I would put in front of anyone buying automation [<a class="cite" href="#doc-sources" data-s="15">S15</a>]. Its screening system was set up wrongly in 2017. For more than five years it compared customers with 39 of the 3,088 people on the sanctions list [<a class="cite" href="#doc-sources" data-s="16">S16</a>]. The system produced no individual customer alerts at all for seven months before someone noticed [<a class="cite" href="#doc-sources" data-s="16">S16</a>]. Starling has set up programmes to put this right [<a class="cite" href="#doc-sources" data-s="15">S15</a>].</p>
+<p>That failure involved a simple matching tool. The lesson applies with more force to AI, because an AI system can go wrong while still producing answers that look sensible. Someone has to own the question "is this thing still working?" and must be able to switch it off.</p>
+<h2>The strongest case against me</h2>
+<p>A fair critic would say that people are slow, inconsistent and biased as well. Why insist on a human refusal when a tested model might be fairer?</p>
+<p>It is a good point, and part of it is right. The FCA has seen reviewers drift into accepting whatever the AI suggests, and human review turn into a box-ticking exercise [<a class="cite" href="#doc-sources" data-s="2">S2</a>]. The ICO says that sampling a few cases does not make the rest human decisions, and that involvement is unlikely to be meaningful where people routinely accept the output [<a class="cite" href="#doc-sources" data-s="9">S9</a>]. A person who clicks "agree" 200 times a day protects nobody.</p>
+<p>But that argues for better human review, and there are ways to get it. The FCA describes one firm whose reviewers judged each case before seeing the AI's answer [<a class="cite" href="#doc-sources" data-s="2">S2</a>]. Banks can do the same with a share of their cases, measure how often people and the system disagree, and look hard at both sides.</p>
+<p>There is a practical reason too. If AI and better instructions clear the easy cases, reviewers have fewer left and more time for each. The money saved on simple work should pay for care on the hard work. A bank that banks the whole saving has missed the point.</p>
+<p>I would change my mind on one condition: published evidence that automated refusals were more accurate and fairer than trained reviewers, across age, disability and ethnicity, with an appeal process that people really used. I have not found that evidence for UK account opening.</p>
+<h2>What I would tell a bank to do on Monday</h2>
+<ol>
+<li><strong>Count the people you lose.</strong> Find out how many applicants give up, at which screen, and how many of those sent to manual review were fine all along.</li>
+<li><strong>Fix the words first.</strong> Rewrite the instructions and error messages before buying anything.</li>
+<li><strong>Remove old rules.</strong> Look for review rules that nearly always end in approval, and ask whether each is still needed.</li>
+<li><strong>Then use AI in two places:</strong> beside the customer as they take the photo, and beside the reviewer as they read the case.</li>
+<li><strong>Write down that AI never refuses anyone,</strong> and name the person who owns that policy.</li>
+<li><strong>Publish the missing number.</strong> Tell customers how long the difficult cases take. I found no bank in my comparison doing this. The first to do it will have to get good at it.</li>
+</ol>
+<p>The FCA has said it will not write new rules for AI, and that existing duties apply [<a class="cite" href="#doc-sources" data-s="1">S1</a>]. That leaves each bank to decide what kind of gatekeeper it wants to be. My advice is to let the machine hold the door open, and to make sure a person is standing there when it closes.</p></article>
+<article class="doc" role="tabpanel" id="doc-map" aria-labelledby="tab-map" hidden><h1>Opportunity map for Northgate Bank</h1>
+<blockquote>
+<p><strong>Northgate Bank is fictional and every Northgate figure is invented.</strong> They come from section 3 of <a href="https://github.com/Fzinoo1/ai-onboarding-strategy-pack/blob/main/SPEC.md">SPEC.md</a>, or are worked out from it. Market facts are real and carry a source number from <a href="#doc-sources">sources.md</a>. Scores are my judgement.</p>
+</blockquote>
+<h2>The short answer</h2>
+<ul>
+<li><strong>Do first, without AI:</strong> clean up the eligibility rules and the rules that send people for extra checks.</li>
+<li><strong>Then fund three AI uses:</strong> live help with ID photos, case summaries for reviewers, and choosing which finished cases to double-check.</li>
+<li><strong>Leave out:</strong> any AI that refuses a customer, clears a sanctions alert, or decides who needs extra checks.</li>
+</ul>
+<h2>Where Northgate loses people</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Each year (all figures invented)</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications</td>
+<td>240,000</td>
+</tr>
+<tr>
+<td>Give up before any decision</td>
+<td>28,800</td>
+</tr>
+<tr>
+<td>Give up while waiting for manual review</td>
+<td>8,064</td>
+</tr>
+<tr>
+<td><strong>Lost to friction in total</strong></td>
+<td><strong>36,864 (15.4% of applications)</strong></td>
+</tr>
+<tr>
+<td>Declined after review</td>
+<td>5,376</td>
+</tr>
+<tr>
+<td>Sent to review and later approved</td>
+<td>53,760</td>
+</tr>
+</tbody>
+</table></div>
+<p>Northgate loses almost seven times as many applicants to friction as it declines (invented). Some of those who leave will have been fraudsters who thought better of it, so the full 36,864 is not recoverable. The bank does not yet know the split, and finding out is the first job in the roadmap.</p>
+<p>The other figure to notice is that 80% of manual reviews (invented) end in approval. More than 53,000 people a year wait a median of 3 working days (invented) to be told yes.</p>
+<h2>How I scored</h2>
+<p>Each option gets 1 to 5 on three questions.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Value</th>
+<th>Feasibility</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Little effect on customers or cost</td>
+<td>Needs data or skills Northgate lacks</td>
+<td>Mistakes are minor and easily fixed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Clear gain for one group or team</td>
+<td>Possible within a year with effort</td>
+<td>Mistakes hurt some people but are caught</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Large gain for customers and cost</td>
+<td>Could start within weeks</td>
+<td>Mistakes could break the law or shut people out unseen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Priority = value + feasibility + (6 - risk)</strong>, out of 15. A risk score of 5 rules an option out, whatever its total.</p>
+<p>Value and risk matter most to the customer. Feasibility is the softest of the three, because I have assumed what a mid-sized bank's systems look like.</p>
+<h2>The scores</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Opportunity</th>
+<th>Value</th>
+<th>Feasibility</th>
+<th>Risk</th>
+<th>Priority</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Live help with ID photos and video</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td><strong>13</strong></td>
+<td>Fund first</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Basic eligibility, using plain rules</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td><strong>13</strong></td>
+<td>Do now, no AI</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Who must have extra checks, using plain rules</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td><strong>13</strong></td>
+<td>Do now, no AI</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Case summaries for reviewers</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td><strong>12</strong></td>
+<td>Fund first</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Choosing finished cases to double-check</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td><strong>11</strong></td>
+<td>Fund first</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reading ID documents and spotting forgeries</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td><strong>11</strong></td>
+<td>Second wave</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Matching a face to an ID</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td><strong>10</strong></td>
+<td>Keep, add another route</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Answering questions during the application</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td><strong>10</strong></td>
+<td>Second wave, narrow</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Flagging likely fraud and money mules</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td><strong>9</strong></td>
+<td>Test quietly first</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sorting name-screening alerts</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td><strong>8</strong></td>
+<td>Later</td>
+</tr>
+</tbody>
+</table></div>
+<p>Options 2 and 8 tie on 11. I put option 8 first because it provides the check that option 4 depends on. Option 2 has to wait for a fair test of the current supplier.</p>
+<h2>The reasoning</h2>
+<h3>1. Live help with ID photos and video: 13</h3>
+<p>The app spots glare, blur or a cropped corner while the customer is still holding the phone, says what to change, and offers another route after repeated failures.</p>
+<ul>
+<li><strong>Value 5.</strong> It works on the largest group lost: 28,800 people who give up before a decision (invented). Monzo reports that clearer feedback on its identity video cut errors by 73% [<a class="cite" href="#doc-sources" data-s="27">S27</a>], and does not say AI was used. Northgate should therefore rewrite its messages first and test AI against the better wording.</li>
+<li><strong>Feasibility 4.</strong> Image quality checks are a well-understood problem. It loses a point because the current supplier controls part of the screen.</li>
+<li><strong>Risk 2.</strong> It advises and never decides. The main danger is that it works less well for some phones, skin tones or disabilities, so results must be split by group.</li>
+</ul>
+<h3>2. Reading ID documents and spotting forgeries: 11</h3>
+<ul>
+<li><strong>Value 4.</strong> Cifas reports growing concern about invented identities and altered documents [<a class="cite" href="#doc-sources" data-s="21">S21</a>]. NatWest Group says it uses AI to look for altered documents in its business ID service [<a class="cite" href="#doc-sources" data-s="45">S45</a>].</li>
+<li><strong>Feasibility 4.</strong> Northgate already buys ID checks. The work is testing and possibly switching on more, or changing supplier.</li>
+<li><strong>Risk 3.</strong> A false alarm sends an honest person to manual review. A miss lets a criminal in. Doubtful cases go to a person, and no document result alone leads to refusal.</li>
+</ul>
+<h3>3. Matching a face to an ID: 10</h3>
+<ul>
+<li><strong>Value 4.</strong> It proves that the person holding the phone owns the document. Four of the five apps I compared describe a selfie or video check [<a class="cite" href="#doc-sources" data-s="24">S24</a>, <a class="cite" href="#doc-sources" data-s="29">S29</a>, <a class="cite" href="#doc-sources" data-s="32">S32</a>, <a class="cite" href="#doc-sources" data-s="39">S39</a>].</li>
+<li><strong>Feasibility 4.</strong> Northgate has this today through its supplier.</li>
+<li><strong>Risk 4.</strong> Some error is unavoidable, and the ICO notes that some biometric systems have shown bias by race, gender and age [<a class="cite" href="#doc-sources" data-s="12">S12</a>]. A bank relying on consent has to offer another route [<a class="cite" href="#doc-sources" data-s="11">S11</a>]. The spending here should go on that other route.</li>
+</ul>
+<h3>4. Case summaries for reviewers: 12</h3>
+<p>AI gathers the facts of a case onto one page: what was checked, what failed, what is missing. The reviewer reads it, looks at the evidence and decides.</p>
+<ul>
+<li><strong>Value 4.</strong> Suppose it cuts handling time from 40 minutes to 30 (both invented). Across 67,200 reviews that frees 11,200 hours, worth £313,600 at £28 an hour (all invented). I would spend a good part of that time on harder cases.</li>
+<li><strong>Feasibility 4.</strong> Summarising text is something current AI does well. The effort is in connecting the systems that hold the evidence.</li>
+<li><strong>Risk 2.</strong> The danger is a summary that leaves something out, or a reviewer who stops looking. The FCA has seen reviewers accept AI recommendations with too little scrutiny [<a class="cite" href="#doc-sources" data-s="2">S2</a>]. So the summary gives facts with links to the evidence and makes no recommendation.</li>
+</ul>
+<h3>5. Sorting name-screening alerts: 8</h3>
+<ul>
+<li><strong>Value 3.</strong> Many alerts are only shared names. Putting likely true matches at the top would help the team.</li>
+<li><strong>Feasibility 3.</strong> It needs a good record of past alerts and outcomes. I do not know if Northgate has one.</li>
+<li><strong>Risk 4.</strong> A matching name is not proof of a matching person [<a class="cite" href="#doc-sources" data-s="19">S19</a>], and missing a real one is serious. Starling's screening compared customers with 39 of 3,088 listed people for more than five years because of a set-up fault [<a class="cite" href="#doc-sources" data-s="16">S16</a>]. Northgate should prove that its basic screening works before adding anything on top. AI may set the order. A person closes every alert.</li>
+</ul>
+<h3>6. Flagging likely fraud and money mules: 9</h3>
+<ul>
+<li><strong>Value 4.</strong> Money mule cases reported to Cifas rose 70% in the first half of 2026 [<a class="cite" href="#doc-sources" data-s="21">S21</a>].</li>
+<li><strong>Feasibility 3.</strong> Few confirmed cases are visible at the point of application, which makes a model hard to train and hard to judge.</li>
+<li><strong>Risk 4.</strong> Cifas says 57% of mule cases involved people under 30 [<a class="cite" href="#doc-sources" data-s="21">S21</a>]. A careless model would learn to suspect the young. Run it in the background for three months, compare it with what reviewers found, and check it by age before anyone acts on it.</li>
+</ul>
+<h3>7. Answering questions during the application: 10</h3>
+<ul>
+<li><strong>Value 3.</strong> It helps people who stall on questions such as which documents count as proof of address.</li>
+<li><strong>Feasibility 4.</strong> The content is small and stable.</li>
+<li><strong>Risk 3.</strong> A wrong answer can cost someone an account. The FCA describes good practice as limiting assistants to approved material with a route to a person, and says some automated interfaces made support harder to reach [<a class="cite" href="#doc-sources" data-s="2">S2</a>]. It must never discuss why someone is under review.</li>
+</ul>
+<h3>8. Choosing finished cases to double-check: 11</h3>
+<p>Quality checkers look at a sample of completed reviews. AI can point them to the ones most likely to hold a mistake, alongside a random sample.</p>
+<ul>
+<li><strong>Value 3.</strong> Better checking, and early warning if summaries or reviewers start to drift.</li>
+<li><strong>Feasibility 4.</strong> It uses data the bank already holds.</li>
+<li><strong>Risk 2.</strong> A checker makes the judgement. Keep at least half the sample random, or the bank only finds the mistakes it expected. This check does not turn automated decisions into human ones, as the ICO makes clear [<a class="cite" href="#doc-sources" data-s="9">S9</a>].</li>
+</ul>
+<h3>9. Basic eligibility: plain rules win, 13 against 7</h3>
+<p>Is the applicant old enough? Do they live in the UK? Do they already bank here?</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Value</th>
+<th>Feasibility</th>
+<th>Risk</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain rules</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td><strong>13</strong></td>
+</tr>
+<tr>
+<td>AI model</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td><strong>7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>These questions have right answers that can be looked up. A rule gives the same answer every time, can be explained in one sentence, and can be tested completely. A model adds cost and a chance of error, and gains nothing.</p>
+<h3>10. Who must have extra checks: plain rules win, 13 against ruled out</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Value</th>
+<th>Feasibility</th>
+<th>Risk</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain rules</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td><strong>13</strong></td>
+</tr>
+<tr>
+<td>AI model</td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td><strong>Ruled out</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The law names cases that must have enhanced checks, such as politically exposed persons and customers established in certain listed countries [<a class="cite" href="#doc-sources" data-s="6">S6</a>]. A bank has to show that these were always caught. A model that usually catches them is not good enough. The law also covers other high-risk cases that call for judgement [<a class="cite" href="#doc-sources" data-s="6">S6</a>], and those should go to a trained person.</p>
+<p>There is a quick gain here too. Northgate has added review rules for years and rarely removed any (invented). Each rule should be tested against its results, and any that nearly always ends in approval should be rewritten or dropped, with the money laundering reporting officer's agreement.</p>
+<h2>A point about plain rules</h2>
+<p>Rules are simpler than AI, but they are still automation. The ICO says that people having written the rules does not mean a person was involved in each decision, that bank account access may be a significant matter, and that a decision can be significant even when it favours the customer [<a class="cite" href="#doc-sources" data-s="9">S9</a>]. Northgate's 144,000 automatic approvals a year (invented) may therefore fall under the same safeguards as an AI decision [<a class="cite" href="#doc-sources" data-s="8">S8</a>]. The bank's lawyers should settle this in month one.</p></article>
+<article class="doc" role="tabpanel" id="doc-model" aria-labelledby="tab-model" hidden><h1>Target operating model for Northgate Bank</h1>
+<blockquote>
+<p><strong>Northgate Bank is fictional. Its figures, job titles and dates are invented.</strong> Market facts are real and carry a source number from <a href="#doc-sources">sources.md</a>. Thresholds are my starting proposals, for the bank to challenge.</p>
+</blockquote>
+<h2>Four principles</h2>
+<ol>
+<li>AI may help, sort and summarise. It does not refuse a customer.</li>
+<li>Every decision and every control has one named owner.</li>
+<li>There is always another way in for someone who cannot use the app or the face check.</li>
+<li>Anything that cannot be switched off within a day does not go live.</li>
+</ol>
+<h2>Who owns what</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role (invented)</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chief Operating Officer</td>
+<td>The whole programme, the budget and the stop or go decisions. Accountable senior manager</td>
+</tr>
+<tr>
+<td>Head of Onboarding</td>
+<td>The customer journey, eligibility rules, app wording and the other routes in</td>
+</tr>
+<tr>
+<td>Money Laundering Reporting Officer (MLRO)</td>
+<td>Review rules, extra checks, sanctions policy and decisions on suspicious activity reports</td>
+</tr>
+<tr>
+<td>Head of Financial Crime Operations</td>
+<td>The 38-person review team (invented), training and daily performance</td>
+</tr>
+<tr>
+<td>Data Protection Officer</td>
+<td>Advice on impact assessments, use of face data and people's rights over automated decisions</td>
+</tr>
+<tr>
+<td>Head of Model Risk</td>
+<td>Testing before launch, the list of AI tools in use, and monthly results</td>
+</tr>
+<tr>
+<td>Head of Customer Support</td>
+<td>Help for stuck applicants and for people in vulnerable circumstances</td>
+</tr>
+<tr>
+<td>Chief Technology Officer</td>
+<td>Systems, records, access and the off switch</td>
+</tr>
+<tr>
+<td>Head of Supplier Management</td>
+<td>Contracts, supplier tests and exit plans</td>
+</tr>
+<tr>
+<td>Head of Internal Audit</td>
+<td>Independent review, reporting to the board</td>
+</tr>
+</tbody>
+</table></div>
+<p>Good practice noted by the FCA includes making the senior manager for the business area accountable, with a separate owner for the technical side [<a class="cite" href="#doc-sources" data-s="2">S2</a>]. This follows that pattern. Buying a tool does not pass on the responsibility: the FCA says firms are responsible for the AI they procure as well as the AI they build [<a class="cite" href="#doc-sources" data-s="2">S2</a>].</p>
+<h2>Which decisions stay with a person</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>What AI may do</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refuse an application, other than on a plain eligibility rule</td>
+<td>Gather facts</td>
+<td>Trained reviewer</td>
+</tr>
+<tr>
+<td>Approve a case sent to review</td>
+<td>Summarise the evidence</td>
+<td>Trained reviewer</td>
+</tr>
+<tr>
+<td>Approve a simple case that passes every rule</td>
+<td>Read the document, match the face</td>
+<td>Rules, with a person on request</td>
+</tr>
+<tr>
+<td>Close a possible sanctions match</td>
+<td>Set the order of alerts, later on</td>
+<td>Sanctions analyst</td>
+</tr>
+<tr>
+<td>Report suspicious activity</td>
+<td>Nothing</td>
+<td>MLRO</td>
+</tr>
+<tr>
+<td>Accept a politically exposed person</td>
+<td>Nothing</td>
+<td>Senior manager named by the MLRO</td>
+</tr>
+<tr>
+<td>Accept non-standard ID</td>
+<td>Suggest which documents might count</td>
+<td>Trained reviewer</td>
+</tr>
+<tr>
+<td>Change a review rule</td>
+<td>Show results of past cases</td>
+<td>MLRO</td>
+</tr>
+<tr>
+<td>Switch an AI tool on</td>
+<td>Nothing</td>
+<td>Chief Operating Officer</td>
+</tr>
+<tr>
+<td>Switch an AI tool off</td>
+<td>Raise an alarm</td>
+<td>Head of Model Risk, at once and without asking</td>
+</tr>
+</tbody>
+</table></div>
+<p>An applicant who fails a plain eligibility rule, for example by being under age, is told why straight away and can ask for a person to look. That is an automated outcome, so it needs the safeguards in law where the effect is significant [<a class="cite" href="#doc-sources" data-s="8">S8</a>, <a class="cite" href="#doc-sources" data-s="10">S10</a>].</p>
+<h3>Making human review real</h3>
+<p>A person who always agrees with the screen is not much of a safeguard. The ICO says involvement is unlikely to be meaningful where people routinely accept the output, and that they need time to use judgement [<a class="cite" href="#doc-sources" data-s="9">S9</a>]. So:</p>
+<ul>
+<li>In one case in ten, the reviewer decides before seeing the AI summary. The FCA describes a firm using a similar method [<a class="cite" href="#doc-sources" data-s="2">S2</a>].</li>
+<li>Reviewers record their reason in their own words.</li>
+<li>No reviewer has a target for agreeing with the system.</li>
+<li>Time saved goes first to harder cases. Any cut in the size of the team is a separate decision for the board, no earlier than month 12.</li>
+</ul>
+<h2>Controls</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Owner</th>
+<th>Proposed trigger for action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Legal view on which steps count as automated decisions, and which safeguards apply</td>
+<td>Data Protection Officer</td>
+<td>No launch without it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data protection impact assessment for each AI use</td>
+<td>Data Protection Officer</td>
+<td>No launch without it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Results split by age, disability, ethnicity where lawfully held, and type of ID</td>
+<td>Head of Model Risk</td>
+<td>Any group's failure rate is more than 1.25 times the average</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Reviewer and AI disagreement rate</td>
+<td>Head of Model Risk</td>
+<td>Falls below 2% or rises above 15%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Daily count of alerts and referrals, with an alarm for unusual silence</td>
+<td>Chief Technology Officer</td>
+<td>No sanctions alerts for 24 hours, or half the usual level of referrals</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Planted test cases, including listed names and fake documents</td>
+<td>Head of Financial Crime Operations</td>
+<td>Any planted case is missed</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Weekly check of finished cases, at least half chosen at random</td>
+<td>Head of Financial Crime Operations</td>
+<td>Error rate above 3%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Use of the other routes in, and how long they take</td>
+<td>Head of Customer Support</td>
+<td>Wait is more than twice that of the app</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Supplier results, tested by the bank on its own cases</td>
+<td>Head of Supplier Management</td>
+<td>Results differ from the supplier's claims by more than 5 percentage points</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Record of what each tool said, which version, and what the person did</td>
+<td>Chief Technology Officer</td>
+<td>Any case that cannot be rebuilt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Control 5 exists because of a real case. A set-up fault meant Starling's screening produced no sanctions alerts for individual customers for seven months [<a class="cite" href="#doc-sources" data-s="16">S16</a>]. Silence looked like good news.</p>
+<p>Control 3 will have gaps. The bank may not hold ethnicity data for applicants, and collecting it raises questions of its own. The Data Protection Officer should agree a lawful way to test, such as a volunteer panel.</p>
+<h2>Twelve-month roadmap</h2>
+<p>All dates count from programme start. Baselines are invented. Targets are proposals.</p>
+<h3>Phase 1, months 1 to 3: measure and tidy</h3>
+<ul>
+<li>Record where the 28,800 early leavers (invented) stop, screen by screen.</li>
+<li>Test every review rule against its results. Rewrite or remove the weak ones.</li>
+<li>Rewrite error messages with customers who have struggled, including disabled customers.</li>
+<li>Settle control 1. Agree owners. Plant the first test cases.</li>
+<li>Set up a route for people without standard ID.</li>
+</ul>
+<p><strong>Exit test:</strong> the bank can say how many applicants it loses, where and why. Referrals to manual review have fallen from 28% to 25% (28% invented) through rule changes alone, with no rise in planted cases missed.
+<strong>Decision owner:</strong> Chief Operating Officer.</p>
+<h3>Phase 2, months 4 to 6: test small</h3>
+<ul>
+<li>Live photo help for one in ten applicants, compared with the rewritten wording alone.</li>
+<li>Case summaries for eight reviewers. Every result is checked.</li>
+<li>AI-chosen quality checks alongside the random sample.</li>
+<li>Fair test of the current ID supplier on Northgate's own cases.</li>
+</ul>
+<p><strong>Exit test:</strong> photo help cuts failed captures by a further 20% over better wording alone, with no group left behind under control 3. Summaries save at least 5 minutes a case, with no serious omission in 500 checked cases.
+<strong>Decision owner:</strong> Chief Operating Officer, with a written view from the MLRO and the Head of Model Risk.</p>
+<h3>Phase 3, months 7 to 9: extend or stop</h3>
+<ul>
+<li>Offer photo help to everyone, if it passed.</li>
+<li>Give summaries to all 32 reviewers (invented), if they passed.</li>
+<li>Start a narrow question assistant, using approved answers only.</li>
+<li>Run the fraud flag in the background. Nobody acts on it yet.</li>
+</ul>
+<p><strong>Exit test:</strong> median wait for a manual review is down from 3 working days to 2 (3 invented). Abandonment before a decision is down from 12% to 10% (12% invented). All ten controls are running.
+<strong>Decision owner:</strong> Chief Operating Officer.</p>
+<h3>Phase 4, months 10 to 12: settle and check</h3>
+<ul>
+<li>Move daily running from the programme to the teams that own it.</li>
+<li>Internal Audit reviews the controls and reports to the board.</li>
+<li>Practise switching each tool off and working without it.</li>
+<li>Decide whether the fraud flag and alert sorting deserve funding in year two.</li>
+</ul>
+<p><strong>Exit test:</strong> Internal Audit finds no serious gap. The off-switch drill works within one day. The board has seen one full quarter of results.
+<strong>Decision owner:</strong> the board, on advice from the Chief Operating Officer.</p>
+<h2>What the targets would mean</h2>
+<p>If abandonment before a decision falls from 12% to 10%, about 4,800 more people a year reach a decision (worked out from invented figures). I have not turned that into revenue, because I would need Northgate's own numbers on what an account is worth.</p>
+<h2>What would make me stop</h2>
+<ul>
+<li>A planted sanctions case is missed and nobody notices within a day.</li>
+<li>One group of customers does clearly worse and the cause cannot be found.</li>
+<li>Reviewers agree with the AI almost every time.</li>
+<li>The bank cannot explain to a customer why their case was handled as it was.</li>
+</ul></article>
+<article class="doc" role="tabpanel" id="doc-compare" aria-labelledby="tab-compare" hidden><h1>How five UK banking apps open a new account</h1>
+<p>This compares Monzo, Starling, Chase UK, Barclays and NatWest for one case: an adult opening a personal current account. It uses public pages only, read on 21 December 2026. I did not open any accounts for it. Source numbers refer to <a href="#doc-sources">sources.md</a>.</p>
+<h2>What stands out</h2>
+<ol>
+<li><strong>The steps are close to identical.</strong> All five ask for photo ID and use the phone's camera to check it. Four of them describe a selfie or video on the pages I read. Barclays says only that the app uses "your phone's camera and ID" [<a class="cite" href="#doc-sources" data-s="35">S35</a>].</li>
+<li><strong>Four of the five say most accounts open the same day.</strong> Their published figures run from 92% to 96% [<a class="cite" href="#doc-sources" data-s="26">S26</a>, <a class="cite" href="#doc-sources" data-s="31">S31</a>, <a class="cite" href="#doc-sources" data-s="34">S34</a>, <a class="cite" href="#doc-sources" data-s="38">S38</a>].</li>
+<li><strong>Those figures leave out the hard cases.</strong> The clock starts when the bank has everything it asked for, and only covers cases where nothing more is needed [<a class="cite" href="#doc-sources" data-s="26">S26</a>]. A customer who is asked for another document is outside the number.</li>
+<li><strong>The banks differ most when something goes wrong.</strong> Monzo says that a customer who cannot take the video on their own device cannot open an account [<a class="cite" href="#doc-sources" data-s="25">S25</a>]. NatWest and Barclays both describe a branch route [<a class="cite" href="#doc-sources" data-s="35">S35</a>, <a class="cite" href="#doc-sources" data-s="36">S36</a>, <a class="cite" href="#doc-sources" data-s="41">S41</a>].</li>
+</ol>
+<h2>Side by side</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Monzo</th>
+<th>Starling</th>
+<th>Chase UK</th>
+<th>Barclays</th>
+<th>NatWest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum age for this account</strong></td>
+<td>16 [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>18 [<a class="cite" href="#doc-sources" data-s="30">S30</a>]</td>
+<td>18 [<a class="cite" href="#doc-sources" data-s="33">S33</a>]</td>
+<td>18 [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>18 [<a class="cite" href="#doc-sources" data-s="39">S39</a>]</td>
+</tr>
+<tr>
+<td><strong>Residence</strong></td>
+<td>Lives in the UK full time [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>Lives in the UK [<a class="cite" href="#doc-sources" data-s="30">S30</a>]</td>
+<td>Resident of the UK only, and UK tax resident [<a class="cite" href="#doc-sources" data-s="33">S33</a>]</td>
+<td>UK resident [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>UK resident [<a class="cite" href="#doc-sources" data-s="42">S42</a>]</td>
+</tr>
+<tr>
+<td><strong>Photo ID</strong></td>
+<td>Passport, driving licence or national ID card [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>Passport, EU/EEA ID card or UK photocard licence. A non-UK passport needs a share code [<a class="cite" href="#doc-sources" data-s="28">S28</a>]</td>
+<td>Passport, UK driving licence or EU national ID card [<a class="cite" href="#doc-sources" data-s="32">S32</a>]</td>
+<td>Passport, or full UK, EU or EEA driving licence, in the app [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>Passport, driving licence or EU ID card [<a class="cite" href="#doc-sources" data-s="39">S39</a>]</td>
+</tr>
+<tr>
+<td><strong>Face check</strong></td>
+<td>Selfie video, compared with the ID [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>Short video, matched to the ID [<a class="cite" href="#doc-sources" data-s="29">S29</a>]</td>
+<td>Selfie, compared with the ID [<a class="cite" href="#doc-sources" data-s="32">S32</a>]</td>
+<td>Camera and ID. Type of face check not found in the pages I read [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>Selfie and liveness check, run by a supplier, Mitek [<a class="cite" href="#doc-sources" data-s="39">S39</a>, <a class="cite" href="#doc-sources" data-s="41">S41</a>]</td>
+</tr>
+<tr>
+<td><strong>Proof of address</strong></td>
+<td>May be asked for [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>May be asked for [<a class="cite" href="#doc-sources" data-s="28">S28</a>]</td>
+<td>Not found in public sources. Home address is requested [<a class="cite" href="#doc-sources" data-s="34">S34</a>]</td>
+<td>Three years of address history in the app [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>May be asked for [<a class="cite" href="#doc-sources" data-s="42">S42</a>]</td>
+</tr>
+<tr>
+<td><strong>Time to apply, as stated</strong></td>
+<td>10 minutes [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>"In minutes" [<a class="cite" href="#doc-sources" data-s="30">S30</a>]</td>
+<td>Not found in public sources</td>
+<td>10 to 15 minutes [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>"Could get an instant decision" [<a class="cite" href="#doc-sources" data-s="42">S42</a>]</td>
+</tr>
+<tr>
+<td><strong>Published: account number the same day</strong></td>
+<td>94% [<a class="cite" href="#doc-sources" data-s="26">S26</a>]</td>
+<td>96% [<a class="cite" href="#doc-sources" data-s="31">S31</a>]</td>
+<td>96% [<a class="cite" href="#doc-sources" data-s="34">S34</a>]</td>
+<td>92% [<a class="cite" href="#doc-sources" data-s="38">S38</a>]</td>
+<td>0% [<a class="cite" href="#doc-sources" data-s="43">S43</a>]</td>
+</tr>
+<tr>
+<td><strong>Published: 99% of customers within</strong></td>
+<td>5 days [<a class="cite" href="#doc-sources" data-s="26">S26</a>]</td>
+<td>4 days [<a class="cite" href="#doc-sources" data-s="31">S31</a>]</td>
+<td>6 days [<a class="cite" href="#doc-sources" data-s="34">S34</a>]</td>
+<td>11 days [<a class="cite" href="#doc-sources" data-s="38">S38</a>]</td>
+<td>1 day [<a class="cite" href="#doc-sources" data-s="43">S43</a>]</td>
+</tr>
+<tr>
+<td><strong>If the photo or video fails</strong></td>
+<td>Contact support [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>Not found in public sources</td>
+<td>Advice on retaking it, and "please keep trying" [<a class="cite" href="#doc-sources" data-s="32">S32</a>]</td>
+<td>Call, or book an appointment [<a class="cite" href="#doc-sources" data-s="35">S35</a>]</td>
+<td>On-screen reason, then help in a branch [<a class="cite" href="#doc-sources" data-s="41">S41</a>]</td>
+</tr>
+<tr>
+<td><strong>No standard ID</strong></td>
+<td>Points to outside charities and guidance [<a class="cite" href="#doc-sources" data-s="24">S24</a>]</td>
+<td>Not found in public sources</td>
+<td>Not found in public sources</td>
+<td>Branch appointment, with a wider list of ID [<a class="cite" href="#doc-sources" data-s="36">S36</a>, <a class="cite" href="#doc-sources" data-s="37">S37</a>]</td>
+<td>Start online and send originals within 14 days, by post or in a branch [<a class="cite" href="#doc-sources" data-s="40">S40</a>]</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Reading the speed figures</h2>
+<p>The FCA requires banks to publish these, which makes them the closest thing to a like-for-like measure. Three cautions:</p>
+<ul>
+<li>They measure time after the bank has all it asked for. They say nothing about how many people drop out first.</li>
+<li>NatWest reports 0% the same day but 99% within one day [<a class="cite" href="#doc-sources" data-s="43">S43</a>]. Its Select account page says a customer could get an instant decision [<a class="cite" href="#doc-sources" data-s="42">S42</a>], and a help page says a first account opened online may take up to 10 days [<a class="cite" href="#doc-sources" data-s="44">S44</a>]. These probably count different things. I would not rank NatWest on this evidence.</li>
+<li>None of the five publishes how many applicants fail the first automatic check, or how long those people wait. I looked and did not find it.</li>
+</ul>
+<h2>Notes on each app</h2>
+<p><strong>Monzo.</strong> The spoken line in the video can be replaced with written words, sign language or a communication device [<a class="cite" href="#doc-sources" data-s="25">S25</a>]. Its 2026 annual report says that clearer feedback during recording, designed with people who face accessibility barriers, cut errors by 73% [<a class="cite" href="#doc-sources" data-s="27">S27</a>]. The report does not say that this used AI.</p>
+<p><strong>Starling.</strong> Checks include a credit reference agency search [<a class="cite" href="#doc-sources" data-s="29">S29</a>]. The public pages are clear on documents. I found nothing on what happens after a failed video, and some of its help pages would not load for me, so this may be a gap in my reading.</p>
+<p><strong>Chase UK.</strong> App only: its service page lists a branch visit as not applicable [<a class="cite" href="#doc-sources" data-s="34">S34</a>]. Applicants need a smartphone and a UK mobile number, and must pass a soft credit search [<a class="cite" href="#doc-sources" data-s="33">S33</a>]. Help is available at all hours [<a class="cite" href="#doc-sources" data-s="33">S33</a>].</p>
+<p><strong>Barclays.</strong> The app needs a UK mobile number and three years of address history [<a class="cite" href="#doc-sources" data-s="35">S35</a>]. People without these, or without standard ID, can book an appointment [<a class="cite" href="#doc-sources" data-s="36">S36</a>]. Branches accept papers the app does not, such as an HMRC letter from the last 12 months [<a class="cite" href="#doc-sources" data-s="37">S37</a>].</p>
+<p><strong>NatWest.</strong> The only one of the five I found describing a way to start without photo ID [<a class="cite" href="#doc-sources" data-s="40">S40</a>]. The account cannot be used until NatWest has seen the originals. Its group annual report describes AI-based ID checks for about one million business customers, cutting the time from days to minutes [<a class="cite" href="#doc-sources" data-s="45">S45</a>]. That is a separate service from the personal account.</p>
+<h2>Fred's own walkthrough notes</h2>
+<blockquote>
+<p><strong>Planned, not done yet.</strong> I intend to open accounts with two of these apps and record what happens at each step. Until then, nothing in this pack rests on first-hand testing.</p>
+</blockquote></article>
+<article class="doc" role="tabpanel" id="doc-rfp" aria-labelledby="tab-rfp" hidden><h1>Request for proposal: AI in customer onboarding</h1>
+<p><strong>Issued by:</strong> Northgate Bank (fictional) | <strong>Reference:</strong> NGB-2027-014 (invented) | <strong>Issued:</strong> 11 January 2027</p>
+<blockquote>
+<p>This is a mock document for a worked example. Northgate Bank does not exist. Every fact, figure, date and name of a role in it is invented.</p>
+</blockquote>
+<h2>1. Purpose</h2>
+<p>Northgate Bank seeks an adviser to recommend where artificial intelligence should change how we open personal current accounts and check identity, and where it should not. We want advice we can act on. We are not buying software through this request.</p>
+<h2>2. About us (all details invented)</h2>
+<p>We are a UK retail bank with 2.1 million personal current account customers and 140 branches. Our app replaced a branch-led process four years ago. One outside supplier provides our identity checks.</p>
+<h2>3. The problem (all figures invented)</h2>
+<p>We receive 240,000 current account applications a year.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Share</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved automatically</td>
+<td>60%</td>
+<td>144,000</td>
+</tr>
+<tr>
+<td>Sent to manual review</td>
+<td>28%</td>
+<td>67,200</td>
+</tr>
+<tr>
+<td>Abandoned before a decision</td>
+<td>12%</td>
+<td>28,800</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four in five manual reviews end in approval, after a median wait of 3 working days. A further 8,064 people a year give up during review. Our review team of 38 spends about 44,800 hours a year on these cases. We have added review rules over time and rarely removed them.</p>
+<p>The board wants faster onboarding without more fraud and without a regulatory finding.</p>
+<h2>4. What we need</h2>
+<ol>
+<li>A review of the current process, using our data and interviews with staff and customers.</li>
+<li>A scored list of opportunities, including any where AI is the wrong answer.</li>
+<li>A model for ownership, decisions and controls that our second line of defence can support.</li>
+<li>A 12-month roadmap with a stop or go point at each phase.</li>
+<li>A half-day workshop with about 12 of our people.</li>
+<li>A board paper and a presentation of no more than 12 slides.</li>
+</ol>
+<h2>5. Out of scope</h2>
+<p>Business accounts, lending decisions, monitoring of existing customers, choosing a supplier, building software and formal legal advice.</p>
+<h2>6. Conditions</h2>
+<ul>
+<li>Work starts on 1 March 2027 and finishes within 12 weeks.</li>
+<li>No customer data leaves our systems.</li>
+<li>The adviser must declare any commercial link with a supplier of identity checks or AI.</li>
+<li>Any use of AI tools in the adviser's own work must be declared and agreed.</li>
+</ul>
+<h2>7. What to send us</h2>
+<p>No more than five pages, covering:</p>
+<ol>
+<li>Your understanding of the problem and your approach.</li>
+<li>Your team, and what each person will do.</li>
+<li>A timeline with outputs.</li>
+<li>Your assumptions, including what you need from us.</li>
+<li>The main risks and how you would handle them.</li>
+</ol>
+<p>Please leave out fees. We will ask shortlisted firms for a price separately.</p>
+<h2>8. How we will score responses</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding of the problem</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Quality and realism of the approach</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Treatment of customers who struggle with digital checks</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Risk, control and regulatory awareness</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. Dates (all invented)</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questions to us by</td>
+<td>18 January 2027</td>
+</tr>
+<tr>
+<td>Responses due</td>
+<td>29 January 2027, 5pm</td>
+</tr>
+<tr>
+<td>Shortlist interviews</td>
+<td>8 to 10 February 2027</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>15 February 2027</td>
+</tr>
+<tr>
+<td>Work starts</td>
+<td>1 March 2027</td>
+</tr>
+</tbody>
+</table></div>
+<p>Questions and responses go to the Head of Onboarding.</p></article>
+<article class="doc" role="tabpanel" id="doc-response" aria-labelledby="tab-response" hidden><h1>Response to Northgate Bank: AI in customer onboarding</h1>
+<p><strong>From:</strong> Fredrick Ilesanmi, independent consultant | <strong>Reference:</strong> NGB-2027-014 (invented) | <strong>Date:</strong> 29 January 2027 (invented)</p>
+<blockquote>
+<p>This is my response to a mock request from a fictional bank. All Northgate figures and dates are invented. It lists no past clients or projects, because this is an example and I do not want to blur that line. Source numbers refer to <a href="#doc-sources">sources.md</a>.</p>
+</blockquote>
+<h2>1. The problem as I see it</h2>
+<p>You asked where AI should change onboarding. Your own figures suggest a sharper question: why do so many acceptable customers have such a hard time?</p>
+<p>Four in five manual reviews end in approval (invented). You also lose 36,864 people a year who give up before a decision or during review, against 5,376 you decline (all invented). Some of the leavers will be fraudsters. I doubt that most are.</p>
+<p>My starting view is that AI should help people through the checks and help your reviewers decide faster, and that AI should never refuse anyone. Before any of that, I expect you can gain a good deal by rewriting error messages and removing old rules. I will tell you if your data shows I am wrong.</p>
+<h2>2. Approach</h2>
+<p><strong>Listen and measure (weeks 1 to 4).</strong> I will map the journey screen by screen and find where people leave. With your team, I will test each review rule against its results. I will sit with reviewers for at least two days, and interview eight to ten customers, including people who gave up and people who use assistive technology.</p>
+<p><strong>Choose (weeks 5 to 7).</strong> I will score each opportunity on value, feasibility and risk, with the reasoning shown. Every AI option will be compared with a plain rule and with better wording. The half-day workshop falls in week 6, so your people shape the list before it is fixed.</p>
+<p><strong>Design (weeks 8 to 10).</strong> I will draft who owns what, which decisions stay with a person, the controls, and the roadmap. Your money laundering reporting officer, data protection officer and model risk team will comment on drafts. They should not see it for the first time at the end.</p>
+<p><strong>Decide (weeks 11 and 12).</strong> I will write the board paper and slides, rehearse the hard questions with your sponsor, and hand over the working files.</p>
+<p>The FCA has said it will rely on existing rules for AI, including the Consumer Duty and senior manager accountability [<a class="cite" href="#doc-sources" data-s="1">S1</a>]. I will use its October 2026 examples of good and poor practice [<a class="cite" href="#doc-sources" data-s="2">S2</a>] and the ICO's December 2026 guidance on automated decisions [<a class="cite" href="#doc-sources" data-s="9">S9</a>] as checklists throughout.</p>
+<h2>3. Team</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Who</th>
+<th>Part in the work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead consultant</td>
+<td>Fredrick Ilesanmi</td>
+<td>Runs the work, does the analysis, leads the workshop, writes and presents. Full time</td>
+</tr>
+<tr>
+<td>Financial crime specialist</td>
+<td>To be named before contract</td>
+<td>Challenges the rule changes and controls. About 10 days</td>
+</tr>
+<tr>
+<td>Service designer with accessibility experience</td>
+<td>To be named before contract</td>
+<td>Leads customer interviews and message testing. About 10 days</td>
+</tr>
+<tr>
+<td>Data protection lawyer</td>
+<td>Northgate's own, or one you appoint</td>
+<td>Gives the legal view on automated decisions and face data</td>
+</tr>
+</tbody>
+</table></div>
+<p>I am one person, and I would sooner say so than dress it up. I bring experience in automation, dashboards and AI assistants. I have not been a money laundering reporting officer and I am not a lawyer. The two specialist roles exist for that reason. If I cannot name people you are happy with by contract, you should choose someone else.</p>
+<h2>4. Timeline</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Output</th>
+<th>You decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Agreed measures and data list</td>
+<td>Whether the measures are right</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Findings: where people leave, and which rules earn their place</td>
+<td>Which findings to act on at once</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Half-day workshop</td>
+<td>Which problems matter most</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Scored opportunity list</td>
+<td>Which options go forward</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Draft operating model, controls and roadmap</td>
+<td>Whether owners accept their roles</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Draft board paper</td>
+<td>What to change</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Final paper, slides and handover</td>
+<td>Whether to fund phase 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Assumptions</h2>
+<ul>
+<li>I get read access to 12 months of application and review data, inside your systems, by the end of week 1.</li>
+<li>One senior sponsor is free for an hour a week.</li>
+<li>Reviewers can give time without missing their service targets.</li>
+<li>You recruit the customers for interview and pay them for their time.</li>
+<li>Your lawyers give a view on automated decisions by week 8.</li>
+<li>Your supplier shares its test results, or tells us in writing that it will not.</li>
+</ul>
+<p>If the data arrives late, the findings move with it. I would cut the number of options I score before I cut the customer interviews.</p>
+<h2>6. Risks</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>What I will do</th>
+<th>Sign that it is happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data cannot show why people leave</td>
+<td>Add short exit questions and use interviews</td>
+<td>Week 2 data check has gaps</td>
+</tr>
+<tr>
+<td>Removing rules lets fraud in</td>
+<td>Test on past cases first. The MLRO approves each change</td>
+<td>A known bad case would have passed</td>
+</tr>
+<tr>
+<td>The work becomes a search for uses of AI</td>
+<td>Compare every option with a no-AI version</td>
+<td>The list has no "do not do this" entries</td>
+</tr>
+<tr>
+<td>Control teams see it too late</td>
+<td>Drafts go to them from week 8, with weekly calls</td>
+<td>Comments turn up in week 11</td>
+</tr>
+<tr>
+<td>One-person dependence</td>
+<td>Shared folder, weekly written summary, a named stand-in agreed at contract</td>
+<td>A weekly summary is missed</td>
+</tr>
+<tr>
+<td>Customers who struggle are left out</td>
+<td>At least half of interviews are with people who gave up or needed help</td>
+<td>Recruitment fills with confident app users</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7. Declarations</h2>
+<ul>
+<li><strong>Links with suppliers:</strong> to be completed and signed before contract. You asked for this, and a blank promise in a sample document would mean nothing.</li>
+<li><strong>AI tools:</strong> I would use AI tools for drafting and analysis only with your written agreement, and never with customer data outside your systems.</li>
+<li><strong>Fees:</strong> left out, as you asked.</li>
+</ul>
+<h2>8. What you will have at the end</h2>
+<p>You will know how many good customers you lose and why. You will have a short list of things to do, a longer list of things to leave alone, and one named owner for each decision. If the honest answer is that you need fewer rules and clearer words before you need AI, that is what the board paper will say.</p></article>
+<article class="doc" role="tabpanel" id="doc-workshop" aria-labelledby="tab-workshop" hidden><h1>Half-day workshop: who are we keeping out?</h1>
+<blockquote>
+<p><strong>Northgate Bank is fictional. Its figures and job titles are invented.</strong> Source numbers refer to <a href="#doc-sources">sources.md</a>.</p>
+</blockquote>
+<p><strong>Length:</strong> 4 hours, 9:00 to 13:00, including two breaks
+<strong>People:</strong> 12, in three tables of four
+<strong>Led by:</strong> Fred, with one Northgate colleague taking notes
+<strong>Question for the day:</strong> how might we help honest customers through our identity checks without making life easier for criminals?</p>
+<h2>Who should be there</h2>
+<p>Two manual reviewers, two people from branches or phone support, the Head of Onboarding, someone from the MLRO's team, the Data Protection Officer or deputy, one person each from model risk, technology and supplier management, a designer, and the Chief Operating Officer or a deputy who can make decisions.</p>
+<p>Put a reviewer or a branch or phone colleague at every table. They know things the data does not show.</p>
+<h2>Before the day</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Owner</th>
+<th>By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three short customer stories from real interviews, with permission and names removed</td>
+<td>Service designer</td>
+<td>One week before</td>
+</tr>
+<tr>
+<td>Printed screens of the current journey, including every error message</td>
+<td>Head of Onboarding</td>
+<td>Three days before</td>
+</tr>
+<tr>
+<td>One-page fact sheet: where applicants go</td>
+<td>Fred</td>
+<td>Three days before</td>
+</tr>
+<tr>
+<td>Each person tries to open an account at another bank, or watches someone try, and notes where they got stuck</td>
+<td>Everyone</td>
+<td>The day before</td>
+</tr>
+</tbody>
+</table></div>
+<p>Taking part in the last task is optional. Opening an account can leave a mark on a credit file, so watching is fine.</p>
+<h2>Agenda</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Minutes</th>
+<th>Session</th>
+<th>Output</th>
+<th>Output owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9:00</td>
+<td>10</td>
+<td>Welcome and ground rules</td>
+<td>Agreed question for the day</td>
+<td>Fred</td>
+</tr>
+<tr>
+<td>9:10</td>
+<td>15</td>
+<td>The facts on one page</td>
+<td>Three surprises from each table</td>
+<td>Fred</td>
+</tr>
+<tr>
+<td>9:25</td>
+<td>35</td>
+<td>Exercise 1: walk in their shoes</td>
+<td>Journey map with sticking points</td>
+<td>Service designer</td>
+</tr>
+<tr>
+<td>10:00</td>
+<td>25</td>
+<td>Exercise 2: name the problem</td>
+<td>Three problem statements</td>
+<td>Head of Onboarding</td>
+</tr>
+<tr>
+<td>10:25</td>
+<td>15</td>
+<td>Break</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10:40</td>
+<td>40</td>
+<td>Exercise 3: ideas, with and without AI</td>
+<td>About 30 ideas</td>
+<td>Table leads</td>
+</tr>
+<tr>
+<td>11:20</td>
+<td>35</td>
+<td>Exercise 4: rule, AI or person?</td>
+<td>Sorted wall of ideas</td>
+<td>MLRO's team member</td>
+</tr>
+<tr>
+<td>11:55</td>
+<td>10</td>
+<td>Break</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12:05</td>
+<td>35</td>
+<td>Exercise 5: sketch it and break it</td>
+<td>Three tested sketches</td>
+<td>Table leads</td>
+</tr>
+<tr>
+<td>12:40</td>
+<td>15</td>
+<td>Decide</td>
+<td>Three ideas to take forward, each with an owner</td>
+<td>Chief Operating Officer</td>
+</tr>
+<tr>
+<td>12:55</td>
+<td>5</td>
+<td>Close</td>
+<td>Next steps and dates</td>
+<td>Fred</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: 240 minutes.</p>
+<h2>The exercises</h2>
+<h3>Exercise 1: walk in their shoes (35 minutes)</h3>
+<p>Each table gets one customer story and the printed screens.</p>
+<ol>
+<li>Read the story aloud (3 minutes).</li>
+<li>Lay out the screens and walk the customer through them (12 minutes).</li>
+<li>Mark each point with a colour: green for easy, amber for unsure, red for stuck (10 minutes).</li>
+<li>Each table shares its worst red point (10 minutes).</li>
+</ol>
+<p>The stories should cover a person with a hand tremor who cannot hold the phone still, a newcomer to the UK with no household bills, and an older customer whose photo ID is out of date.</p>
+<h3>Exercise 2: name the problem (25 minutes)</h3>
+<p>Complete this sentence for the worst red point:</p>
+<blockquote>
+<p><strong>[Who]</strong> needs a way to <strong>[do what]</strong>, because <strong>[what we learned]</strong>.</p>
+</blockquote>
+<p>No solutions allowed yet. If a sentence contains the word "AI", rewrite it. Each person gets three votes. The three sentences with most votes go forward, one to each table.</p>
+<h3>Exercise 3: ideas, with and without AI (40 minutes)</h3>
+<ol>
+<li><strong>Round 1, no AI allowed (15 minutes).</strong> Write one idea per note, working alone and then sharing.</li>
+<li><strong>Round 2, AI allowed (15 minutes).</strong> Same problem, new ideas.</li>
+<li><strong>Compare (10 minutes).</strong> For each AI idea, ask whether a round 1 idea does the same job.</li>
+</ol>
+<p>The order matters. Starting without AI stops it becoming the answer to everything.</p>
+<h3>Exercise 4: rule, AI or person? (35 minutes)</h3>
+<p>Draw three columns on the wall. Place each idea by asking three questions:</p>
+<ul>
+<li>Does it have one right answer that can be looked up? <strong>Rule.</strong></li>
+<li>Is it about spotting, sorting or summarising, where a mistake would be caught? <strong>AI may help.</strong></li>
+<li>Would a mistake shut someone out, or break the law? <strong>A person decides.</strong></li>
+</ul>
+<p>The MLRO's team member and the Data Protection Officer can each move one note without explaining. Then the group asks them why. That conversation is the reason for the exercise.</p>
+<p>Have two facts ready. The ICO lists bank account access among areas where a decision may be significant [<a class="cite" href="#doc-sources" data-s="9">S9</a>]. The FCA has seen human review become a box-ticking exercise [<a class="cite" href="#doc-sources" data-s="2">S2</a>].</p>
+<h3>Exercise 5: sketch it and break it (35 minutes)</h3>
+<ol>
+<li>Sketch the idea as three or four phone screens on paper (12 minutes).</li>
+<li>Swap with another table. They act out two people: the customer from exercise 1, and a fraudster (13 minutes).</li>
+<li>Change the sketch (5 minutes).</li>
+<li>Say in one sentence what would make you stop using it (5 minutes).</li>
+</ol>
+<h3>Decide (15 minutes)</h3>
+<p>The Chief Operating Officer picks three ideas to take forward. Each needs an owner, a first step within two weeks, and the measure that will show whether it works. Everything else goes on a "not now" list, which is kept.</p>
+<h2>Materials</h2>
+<p>Printed screens, story cards, large paper, notes in two colours (one for each idea round), pens, voting dots, tape and a visible timer. Bring large-print copies and check access needs a week ahead.</p>
+<h2>If time runs short</h2>
+<p>Cut the sharing in exercise 1 to five minutes and the comparison in exercise 3 to five. Keep exercise 4 whole.</p>
+<h2>Within two days</h2>
+<p>Fred sends a two-page note with photographs of the walls, the three chosen ideas, their owners and the "not now" list.</p></article>
+<article class="doc" role="tabpanel" id="doc-sources" aria-labelledby="tab-sources" hidden><h1>Sources</h1>
+<p>Every public source used in this pack. Other files cite these by number, such as [S7].</p>
+<ul>
+<li>All pages were opened and read on <strong>21 December 2026</strong>. That is the access date for every entry.</li>
+<li>Each quoted passage was checked word for word against the page as fetched. Curly quotation marks and long dashes are shown as plain ones, and quotes may start or stop mid-sentence.</li>
+<li>A bank's page is evidence of what that bank says, not independent proof that it happens.</li>
+<li>Web pages change. If a link no longer matches, trust the live page and tell me.</li>
+<li>Northgate Bank is invented, so nothing about it appears here.</li>
+</ul><div id="src-1"><h2>S1. AI in financial services: shaping our approach through industry engagement</h2>
+<ul>
+<li><strong>Publisher:</strong> Financial Conduct Authority (FCA)</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/news/blogs/ai-financial-services-approach">https://www.fca.org.uk/news/blogs/ai-financial-services-approach</a></li>
+<li><strong>Published:</strong> 8 June 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Regulator stating its own position.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>rfp/response.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The FCA says it will not write new rules for AI and will rely on existing ones. Quote: "We have been clear that we are not going to introduce new regulations for AI. Instead, we'll rely on existing frameworks, including the Consumer Duty, the Senior Managers and Certification Regime (SM&amp;CR), and our expectations on governance and controls."</li>
+</ol></div><div id="src-2"><h2>S2. AI in financial services: good practice and areas for improvement</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services">https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services</a></li>
+<li><strong>Published:</strong> 19 October 2026, updated 1 December 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. The page says its examples do not create new requirements.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>rfp/response.md</code>, <code>strategy/opportunity-map.md</code>, <code>strategy/target-operating-model.md</code>, <code>workshop/half-day-plan.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The examples are not new rules. Quote: "They do not create new requirements, prescribe a single model or replace firms' responsibility"</li>
+<li>Firms stay responsible for AI they buy as well as AI they build. Quote: "Firms are responsible for AI systems they develop, procure and deploy - including their outputs and outcomes."</li>
+<li>Firms stay responsible for consumer outcomes when they use AI tools. Quote: "Where firms are deploying AI-supported tools, they remain responsible for consumer outcomes."</li>
+<li>One firm had reviewers assess cases without seeing the AI answer first. Quote: "Reviewers assessed each case without being shown the AI's proposed outcome, allowing the firm to compare independent human and AI judgements and reduce the risk that reviewers would defer automatically to the system."</li>
+<li>Reviewers can drift into accepting AI recommendations. Quote: "Reviewers increasingly accepted AI-generated recommendations without sufficient scrutiny and became less likely to challenge, even where there were signs of errors or limitations."</li>
+<li>Limiting chatbots to approved material was seen as good practice. Quote: "Firms limited chatbots and generative AI assistants to approved source material, with checks and escalation routes."</li>
+<li>Some automated interfaces made it harder to get support. Quote: "Some automated interfaces made it harder for consumers to get support."</li>
+<li>Some firms relied too much on language models to spot vulnerability. Quote: "Some firms placed too much confidence in an LLM's ability to identify text-only indicators of vulnerability, particularly temporary ones."</li>
+<li>Good practice included comparing outcomes and error rates across consumer groups. Quote: "Firms tested for unfair or unjustified differences across relevant consumer groups and scenarios."</li>
+<li>Adding governance after launch was difficult. Quote: "Retrofitting governance after deployment proved difficult and left gaps in accountability."</li>
+<li>Good practice included starting from the consumer problem, then deciding whether AI was the right tool. Quote: "Firms started with a clear consumer problem, target market, and intended outcome before deciding whether AI was the right tool"</li>
+</ol></div><div id="src-3"><h2>S3. Artificial intelligence in UK financial services - 2026</h2>
+<ul>
+<li><strong>Publisher:</strong> Bank of England and FCA</li>
+<li><strong>URL:</strong> <a href="https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026">https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026</a></li>
+<li><strong>Published:</strong> 26 October 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for the figures. It is a survey of 196 firms, not every firm, and the Bank warns against direct comparison with 2024.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>86% of responding firms use AI. Quote: "86% of respondents reported using artificial intelligence (AI), up from 75% in 2024."</li>
+<li>All responding UK banks use AI. Quote: "All responding UK banks and international banks reported currently using AI"</li>
+<li>196 firms responded. Quote: "The survey received 196 responses"</li>
+<li>Few firms expect agents to approve or decline customer outcomes. Quote: "even including planned deployment over the next 12 months, no more than 9% of respondents expected agents to: approve or decline customer outcomes"</li>
+<li>Only 2% have agents with broad autonomy. Quote: "Only 2% reported deploying agents with broad autonomy."</li>
+</ol></div><div id="src-4"><h2>S4. Money Laundering Regulations 2017, regulation 28</h2>
+<ul>
+<li><strong>Publisher:</strong> legislation.gov.uk</li>
+<li><strong>URL:</strong> <a href="https://www.legislation.gov.uk/uksi/2017/692/regulation/28">https://www.legislation.gov.uk/uksi/2017/692/regulation/28</a></li>
+<li><strong>Published:</strong> 2017, as amended</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Primary law.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A bank must identify the customer and verify the identity. Quote: "verify the customer's identity unless the customer's identity has already been verified by the relevant person"</li>
+<li>It must also assess the purpose of the relationship. Quote: "assess, and where appropriate obtain information on, the purpose and intended nature of the business relationship"</li>
+<li>Electronic identification can count as a reliable source if it is secure and gives enough assurance. Quote: "that process is secure from fraud and misuse and capable of providing"</li>
+</ol></div><div id="src-5"><h2>S5. Money Laundering Regulations 2017, regulation 31</h2>
+<ul>
+<li><strong>Publisher:</strong> legislation.gov.uk</li>
+<li><strong>URL:</strong> <a href="https://www.legislation.gov.uk/uksi/2017/692/regulation/31">https://www.legislation.gov.uk/uksi/2017/692/regulation/31</a></li>
+<li><strong>Published:</strong> 2017, as amended</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Primary law.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>If a bank cannot complete the checks, it must not start the relationship. Quote: "must not establish a business relationship or carry out a transaction with the customer otherwise than through a bank account"</li>
+<li>It must also consider whether to make a disclosure. Quote: "must consider whether the relevant person is required to make a disclosure"</li>
+</ol></div><div id="src-6"><h2>S6. Money Laundering Regulations 2017, regulation 33</h2>
+<ul>
+<li><strong>Publisher:</strong> legislation.gov.uk</li>
+<li><strong>URL:</strong> <a href="https://www.legislation.gov.uk/uksi/2017/692/regulation/33">https://www.legislation.gov.uk/uksi/2017/692/regulation/33</a></li>
+<li><strong>Published:</strong> 2017, as amended</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Primary law.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Some cases must have enhanced checks, including politically exposed persons. Quote: "if a relevant person has determined that a customer or potential customer is a PEP, or a family member or known close associate of a PEP"</li>
+<li>False or stolen identity documents are also a trigger if the bank continues with the customer. Quote: "a customer has provided false or stolen identification documentation or information and the relevant person proposes to continue to deal with that customer"</li>
+<li>Customers established in a country on the FATF call for action list are a trigger. Quote: "a country named on the list of High-Risk Jurisdictions subject to a Call for Action published by the Financial Action Task Force"</li>
+</ol></div><div id="src-7"><h2>S7. Using digital identities with the Money Laundering Regulations</h2>
+<ul>
+<li><strong>Publisher:</strong> HM Treasury and Department for Science, Innovation and Technology</li>
+<li><strong>URL:</strong> <a href="https://www.gov.uk/government/publications/using-digital-identities-with-the-money-laundering-regulations/using-digital-identities-with-the-money-laundering-regulations">https://www.gov.uk/government/publications/using-digital-identities-with-the-money-laundering-regulations/using-digital-identities-with-the-money-laundering-regulations</a></li>
+<li><strong>Published:</strong> 26 February 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Government guidance.</li>
+<li><strong>Used in:</strong> <code>README.md</code>, <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Certified and registered digital identity services can be used to verify an individual under regulation 28. Quote: "entities are able to fulfil their obligations under Regulation 28 of the MLRs by verifying a customer's identity using certified and registered digital identity services"</li>
+<li>They do not cover every part of customer due diligence. Quote: "they should not assume that digital identities fulfil all aspects of customer due diligence"</li>
+<li>The bank stays liable. Quote: "Regulated entities will also remain ultimately liable for any failures to apply customer due diligence measures appropriately when using digital identity services"</li>
+</ol></div><div id="src-8"><h2>S8. Data (Use and Access) Act 2025, section 80</h2>
+<ul>
+<li><strong>Publisher:</strong> legislation.gov.uk</li>
+<li><strong>URL:</strong> <a href="https://www.legislation.gov.uk/ukpga/2025/18/section/80">https://www.legislation.gov.uk/ukpga/2025/18/section/80</a></li>
+<li><strong>Published:</strong> 2025, version in force from 5 February 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Primary law. How it applies to a given onboarding design needs a lawyer.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code>, <code>strategy/target-operating-model.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A decision is solely automated if no person is meaningfully involved. Quote: "a decision is based solely on automated processing if there is no meaningful human involvement in the taking of the decision"</li>
+<li>Solely automated significant decisions need safeguards, including human intervention and a way to contest. Quote: "enable the data subject to obtain human intervention on the part of the controller in relation to such decisions"</li>
+<li>Tighter conditions apply where the decision uses special category data. Quote: "A significant decision based entirely or partly on processing described in Article 9(1) (processing of special categories of personal data) may not be taken based solely on automated processing, unless one of the following conditions is met."</li>
+</ol></div><div id="src-9"><h2>S9. Automated decision-making: what does the UK GDPR say about ADM?</h2>
+<ul>
+<li><strong>Publisher:</strong> Information Commissioner's Office (ICO)</li>
+<li><strong>URL:</strong> <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-does-the-uk-gdpr-say-about-adm/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-does-the-uk-gdpr-say-about-adm/</a></li>
+<li><strong>Published:</strong> 9 December 2026 (date shown on the guidance landing page)</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Regulator guidance, less than a month old, so practice is still settling.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>rfp/response.md</code>, <code>strategy/opportunity-map.md</code>, <code>strategy/target-operating-model.md</code>, <code>workshop/half-day-plan.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Bank account access is listed among areas where a decision may be significant. Quote: "financial circumstances (including creditworthiness, bank account access"</li>
+<li>A decision can be significant whether it is good or bad for the person. Quote: "A decision can be significant regardless of whether it results in a positive or negative outcome for the person."</li>
+<li>Sampling does not make unchecked decisions human ones. Quote: "Ad hoc spot-checking, sample review or system-level quality assurance cannot make unchecked individual decisions non-automated."</li>
+<li>Writing the rules in advance does not count as human involvement in each decision. Quote: "The fact that humans may have designed the rules, logic, thresholds or model your system uses does not automatically mean that the subsequent decisions it makes have meaningful human involvement."</li>
+<li>Reviewers need time to use their judgement. Quote: "Meaningful human involvement is unlikely where the human routinely accepts automated outputs without critical assessment"</li>
+<li>The reviewer must act before the decision is applied. Quote: "a realistic opportunity to depart from the automated decision before it is applied"</li>
+</ol></div><div id="src-10"><h2>S10. Automated decision-making: what are the ADM safeguards?</h2>
+<ul>
+<li><strong>Publisher:</strong> ICO</li>
+<li><strong>URL:</strong> <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-are-the-adm-safeguards/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-are-the-adm-safeguards/</a></li>
+<li><strong>Published:</strong> 9 December 2026 (date shown on the guidance landing page)</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Regulator guidance.</li>
+<li><strong>Used in:</strong> <code>strategy/target-operating-model.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A person can ask for a human to look at a solely automated significant decision. Quote: "It means you enable people to have their decision looked at by a human."</li>
+<li>Frequent changes on challenge can point to a problem with the system. Quote: "If human intervenors are regularly changing decisions when people challenge them, it may indicate issues with the performance of your ADM systems"</li>
+</ol></div><div id="src-11"><h2>S11. Biometric recognition: how do we process biometric data lawfully?</h2>
+<ul>
+<li><strong>Publisher:</strong> ICO</li>
+<li><strong>URL:</strong> <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-process-biometric-data-lawfully/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-process-biometric-data-lawfully/</a></li>
+<li><strong>Published:</strong> 2024, marked by the ICO as under review</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Current guidance, but the ICO says it may change after the 2025 Act.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Explicit consent is often the right condition for using biometric data. Quote: "In many cases, explicit consent is likely to be the most appropriate condition."</li>
+<li>A bank relying on consent has to offer another route. Quote: "offer a suitable alternative, regardless of whether a power imbalance exists, if you are relying on consent"</li>
+<li>The page is under review. Quote: "this guidance is under review and may be subject to change"</li>
+</ol></div><div id="src-12"><h2>S12. Biometric recognition: how do we demonstrate our compliance?</h2>
+<ul>
+<li><strong>Publisher:</strong> ICO</li>
+<li><strong>URL:</strong> <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-demonstrate-our-compliance-with-our-data-protection-obligations/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-demonstrate-our-compliance-with-our-data-protection-obligations/</a></li>
+<li><strong>Published:</strong> 2024</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Good on the principle, but it gives no error rates.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Some error is unavoidable in face matching. Quote: "Some degree of error is unavoidable in biometric recognition systems."</li>
+<li>Some biometric technologies have shown bias. Quote: "Certain biometric technologies have previously been shown to be biased according to race, gender and age."</li>
+<li>A data protection impact assessment is very likely to be needed. Quote: "It is highly likely that you will trigger the requirement to complete a DPIA if you are using biometric recognition systems."</li>
+</ol></div><div id="src-13"><h2>S13. FCA fines Monzo £21m for failings in financial crime controls</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls">https://www.fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls</a></li>
+<li><strong>Published:</strong> 8 July 2025</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. The failings are historical, and the FCA says Monzo has since completed a change programme.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The size of the fine and the period. Quote: "The FCA has fined Monzo Bank Ltd £21,091,300 for its inadequate anti-financial crime systems and controls between October 2018 and August 2020."</li>
+<li>The FCA named onboarding as one of the failings. Quote: "Monzo failed to design, implement and maintain adequate customer onboarding, customer risk assessment and transaction monitoring systems"</li>
+<li>Growth outran controls. Quote: "Monzo's financial crime controls failed to keep pace with its customer and product growth"</li>
+<li>Monzo has since completed a programme to fix this. Quote: "Monzo has established and completed a financial crime change programme"</li>
+</ol></div><div id="src-14"><h2>S14. Final Notice: Monzo Bank Limited</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf">https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf</a></li>
+<li><strong>Published:</strong> 7 July 2025</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Historical period only.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Collecting less information made opening easier but left gaps. Quote: "While this facilitated account opening processes, it meant that Monzo did not obtain and/or assess sufficient information about prospective customers."</li>
+<li>For most of the period Monzo stopped checking some customer addresses. Quote: "Monzo stopped verifying customer addresses for certain personal banking customers"</li>
+<li>Digital challenger banks, as the FCA describes them, have no branches. Quote: "they operate without a branch network"</li>
+<li>The FCA also recognised good practice at challenger banks. Quote: "the Authority has identified good practice in relation to their innovative use of technology to identify and verify customers at speed, allowing for quick and easy account openings"</li>
+</ol></div><div id="src-15"><h2>S15. FCA fines Starling Bank £29m for failings in their financial crime systems and controls</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/news/press-releases/fca-fines-starling-bank-failings-financial-crime-systems-and-controls">https://www.fca.org.uk/news/press-releases/fca-fines-starling-bank-failings-financial-crime-systems-and-controls</a></li>
+<li><strong>Published:</strong> 2 October 2024</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Historical. More than two years old.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The size and reason for the fine. Quote: "The FCA has fined Starling Bank Limited £28,959,426 for financial crime failings related to its financial sanctions screening."</li>
+<li>Starling set up programmes to fix the problems. Quote: "Starling has established programmes to remediate these breaches"</li>
+</ol></div><div id="src-16"><h2>S16. Final Notice: Starling Bank Limited</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/publication/final-notices/starling-bank-limited-2024.pdf">https://www.fca.org.uk/publication/final-notices/starling-bank-limited-2024.pdf</a></li>
+<li><strong>Published:</strong> 2024</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Historical. More than two years old.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code>, <code>strategy/target-operating-model.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The cause was a set-up fault that ran from July 2017 to January 2023. Quote: "The lack of alerts had been caused by a system misconfiguration"</li>
+<li>Customers were checked against 39 of 3,088 listed people. Quote: "39 of the 3088 Designated Persons"</li>
+<li>No individual customer alerts were produced between July 2022 and January 2023. Quote: "had not produced any financial sanctions screening alerts for individual customers between 1 July 2022 and 30 January 2023"</li>
+</ol></div><div id="src-17"><h2>S17. UK Payment Accounts Access and Closures: Update</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/publication/corporate/uk-payment-accounts-access-closures-update.pdf">https://www.fca.org.uk/publication/corporate/uk-payment-accounts-access-closures-update.pdf</a></li>
+<li><strong>Published:</strong> September 2024</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. More than two years old, so check for later statements.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Firms should make non-standard ID routes clear. Quote: "we expect all firms providing payment accounts to make sure customers understand what steps they need to take to provide acceptable forms of non-standard ID"</li>
+<li>FCA guidance says ID checks should not unreasonably shut people out. Quote: "do not unreasonably deny access to its services to potential customers who cannot reasonably be expected to produce detailed evidence of identity"</li>
+<li>Firms should record good data on account access decisions. Quote: "collecting and recording adequate and accurate data on account access decisions"</li>
+</ol></div><div id="src-18"><h2>S18. Financial Lives 2024: key findings</h2>
+<ul>
+<li><strong>Publisher:</strong> FCA</li>
+<li><strong>URL:</strong> <a href="https://www.fca.org.uk/publication/financial-lives/financial-lives-survey-2024-key-findings.pdf">https://www.fca.org.uk/publication/financial-lives/financial-lives-survey-2024-key-findings.pdf</a></li>
+<li><strong>Published:</strong> 16 May 2025, survey taken May 2024</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Large FCA survey. The fieldwork is over two years old.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>0.9 million UK adults had no current account. Quote: "from 1.1 million in May 2022 to 0.9 million in May 2024"</li>
+<li>17% of them believed they lacked documents or would not be accepted. Quote: "believed they lacked the required documentation or would not be accepted (17%)"</li>
+<li>Most adults without a current account did not want one. Quote: "the majority (66%) did not want one"</li>
+<li>1.2 million adults were digitally excluded. Quote: "1.2 million adults (2%) were digitally excluded"</li>
+<li>2.3 million adults had accessibility requirements for dealing with providers. Quote: "2.3 million adults (4%) had specific accessibility requirements"</li>
+<li>9.7 million adults regularly used a branch. Quote: "9.7 million (18%) adults regularly used a branch"</li>
+</ol></div><div id="src-19"><h2>S19. UK financial sanctions: general guidance</h2>
+<ul>
+<li><strong>Publisher:</strong> Office of Financial Sanctions Implementation (OFSI), HM Treasury</li>
+<li><strong>URL:</strong> <a href="https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance">https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance</a></li>
+<li><strong>Published:</strong> Updated 15 December 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Government guidance.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A name match is not the same as a true match. Quote: "it does not necessarily mean that the individual, entity or ship you are dealing with is the same one as is on the list"</li>
+<li>Firms must report to OFSI as soon as practicable. Quote: "required to inform OFSI as soon as practicable if they know or reasonably suspect a person is a designated person"</li>
+</ol></div><div id="src-20"><h2>S20. Suspicious Activity Reports</h2>
+<ul>
+<li><strong>Publisher:</strong> National Crime Agency (NCA)</li>
+<li><strong>URL:</strong> <a href="https://www.nationalcrimeagency.gov.uk/what-we-do/crime-threats/money-laundering-and-illicit-finance/suspicious-activity-reports">https://www.nationalcrimeagency.gov.uk/what-we-do/crime-threats/money-laundering-and-illicit-finance/suspicious-activity-reports</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Official page.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>What a suspicious activity report is. Quote: "Suspicious Activity Reports (SARs) alert law enforcement to potential instances of money laundering or terrorist financing."</li>
+</ol></div><div id="src-21"><h2>S21. Nearly three in five (59%) fraud-risk cases linked to identity fraud</h2>
+<ul>
+<li><strong>Publisher:</strong> Cifas</li>
+<li><strong>URL:</strong> <a href="https://www.cifas.org.uk/newsroom/fraudscape-2026-6-month-update">https://www.cifas.org.uk/newsroom/fraudscape-2026-6-month-update</a></li>
+<li><strong>Published:</strong> 5 August 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Industry body figures. They count cases filed by members, not all fraud, and Cifas sells fraud prevention services.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Nearly 130,000 identity fraud cases in the first half of 2026. Quote: "Identity fraud rose 9% to nearly 130,000 cases in the first half of 2026, with bank accounts and plastic cards the primary targets, accounting for 68% of all these cases."</li>
+<li>Money mule cases rose 70%. Quote: "Cases linked to money muling increased by 70% compared to the first half of 2025, with nearly 13,000 recordings to the NFD."</li>
+<li>57% of mule cases involved people under 30. Quote: "people aged under 30 represent a majority (57%) of muling cases"</li>
+</ol></div><div id="src-22"><h2>S22. Fraudscape 2026: fraud cases hit record highs</h2>
+<ul>
+<li><strong>Publisher:</strong> Cifas</li>
+<li><strong>URL:</strong> <a href="https://www.cifas.org.uk/newsroom/fraudscape2026">https://www.cifas.org.uk/newsroom/fraudscape2026</a></li>
+<li><strong>Published:</strong> 2026, covering 2025</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Same limits as S21.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Identity fraud against bank accounts rose 10% in 2025. Quote: "bank accounts (over 63,000 cases representing a 10% uplift)"</li>
+<li>Cifas says AI makes convincing fakes quicker to produce. Quote: "AI and generative technologies enabling convincing impersonations, fake documents and synthetic identities to be created at speed and scale"</li>
+</ol></div><div id="src-23"><h2>S23. Current Account Switch Service dashboard, issue 52</h2>
+<ul>
+<li><strong>Publisher:</strong> Pay.UK</li>
+<li><strong>URL:</strong> <a href="https://www.currentaccountswitch.co.uk/media/verb2etj/cass-dashboard-q3-2026.pdf">https://www.currentaccountswitch.co.uk/media/verb2etj/cass-dashboard-q3-2026.pdf</a></li>
+<li><strong>Published:</strong> 5 November 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for totals. Bank-level gains run three months behind, so they cover April to June 2026.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>411,384 switches in the third quarter of 2026. Quote: "There were 411,384 switches in Q3 2026, the highest quarterly total since 2023."</li>
+<li>1.36 million switches in twelve months. Quote: "there were 1,362,572 switches"</li>
+<li>Which banks gained most. Quote: "from April to June 2026, Nationwide had the highest net switching gains, followed by Barclays, NatWest and Monzo"</li>
+</ol></div><div id="src-24"><h2>S24. How to open a Monzo Personal Account</h2>
+<ul>
+<li><strong>Publisher:</strong> Monzo</li>
+<li><strong>URL:</strong> <a href="https://monzo.com/help/opening-an-account/how-to-open-a-Monzo-Personal-Account">https://monzo.com/help/opening-an-account/how-to-open-a-Monzo-Personal-Account</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Monzo says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Applying takes 10 minutes. Quote: "It takes just 10 minutes to apply after you download the app."</li>
+<li>Age and residence. Quote: "you need to be at least 16 years old and live in the UK full time"</li>
+<li>ID photo, then a selfie video compared with it. Quote: "we'll ask you to take a picture of your ID and then take a selfie video"</li>
+<li>Proof of address may be requested. Quote: "We might ask you to verify that you live at the address you chose"</li>
+<li>People without documents are pointed to outside help. Quote: "If you don't have the documents you need to open a Monzo account, you can visit our"</li>
+</ol></div><div id="src-25"><h2>S25. Why we ask for a video when you open a Monzo account</h2>
+<ul>
+<li><strong>Publisher:</strong> Monzo</li>
+<li><strong>URL:</strong> <a href="https://monzo.com/help/opening-an-account/why-we-ask-for-a-video-when-you-open-a-monzo-account">https://monzo.com/help/opening-an-account/why-we-ask-for-a-video-when-you-open-a-monzo-account</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Monzo says it does.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>No video on your own device means no account. Quote: "if you can't take the video on your own device, you won't be able to open a Monzo account"</li>
+<li>The spoken line can be given in writing, sign language or through a communication device. Quote: "Written word (you can hold it up on paper)"</li>
+<li>A member of staff usually sees the video. Quote: "it'll usually only be seen by someone in our Customer Operations team once"</li>
+</ol></div><div id="src-26"><h2>S26. Information about our current account services</h2>
+<ul>
+<li><strong>Publisher:</strong> Monzo</li>
+<li><strong>URL:</strong> <a href="https://monzo.com/information-about-current-account-services">https://monzo.com/information-about-current-account-services</a></li>
+<li><strong>Published:</strong> Latest version seen December 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Published because the FCA requires it. The clock starts only when the bank has everything it needs.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>94% the same day, 1 day on average, 99% within 5 days. Quote: "The same day, for 94% of customers On average, in 1 day ; and Within 5 days for 99% of customers"</li>
+<li>What the clock measures. Quote: "in a case where we don't need any further information or documents to open the account"</li>
+</ol></div><div id="src-27"><h2>S27. Annual Report and Accounts 2026</h2>
+<ul>
+<li><strong>Publisher:</strong> Monzo</li>
+<li><strong>URL:</strong> <a href="https://monzo.com/annual-report/2026/Monzo-Annual-Report-2026.pdf">https://monzo.com/annual-report/2026/Monzo-Annual-Report-2026.pdf</a></li>
+<li><strong>Published:</strong> 2026, year to 31 March 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for the fact that Monzo reports it. Not independently tested.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Clearer feedback during the identity video cut errors by 73%. Monzo does not say this used AI. Quote: "When we launched the more accessible experience, the number of errors triggered dropped by 73%."</li>
+<li>Monzo uses machine learning against fraud and reports better detection. Quote: "we have improved detection rates by approximately 30%"</li>
+</ol></div><div id="src-28"><h2>S28. Documents needed to apply for a Starling account</h2>
+<ul>
+<li><strong>Publisher:</strong> Starling</li>
+<li><strong>URL:</strong> <a href="https://www.starlingbank.com/help/person-application-documents/">https://www.starlingbank.com/help/person-application-documents/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Starling says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>One ID document is needed. Quote: "at least one of the following ID documents"</li>
+<li>Proof of address may be requested. Quote: "We may also ask you to provide a document that proves your address."</li>
+</ol></div><div id="src-29"><h2>S29. Apply to open a bank account online</h2>
+<ul>
+<li><strong>Publisher:</strong> Starling</li>
+<li><strong>URL:</strong> <a href="https://www.starlingbank.com/open-bank-account-online/">https://www.starlingbank.com/open-bank-account-online/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Starling says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A short video is matched to the ID. Quote: "A short video of yourself to match your ID."</li>
+<li>A smartphone is needed. Quote: "A smartphone (and signal)."</li>
+<li>Starling makes checks with a credit reference agency. Quote: "we'll carry out some quick checks at a UK Credit Reference Agency"</li>
+</ol></div><div id="src-30"><h2>S30. Personal current account</h2>
+<ul>
+<li><strong>Publisher:</strong> Starling</li>
+<li><strong>URL:</strong> <a href="https://www.starlingbank.com/current-account/">https://www.starlingbank.com/current-account/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Starling says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Age and residence. Quote: "You'll need to live in the UK and be aged 18 or over to apply."</li>
+<li>Starling says you can apply in minutes. Quote: "Apply online in minutes."</li>
+</ol></div><div id="src-31"><h2>S31. Personal current account service information</h2>
+<ul>
+<li><strong>Publisher:</strong> Starling</li>
+<li><strong>URL:</strong> <a href="https://www.starlingbank.com/current-account/service-information/">https://www.starlingbank.com/current-account/service-information/</a></li>
+<li><strong>Published:</strong> Latest version seen December 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Same basis as S26.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>96% the same day, 1 day on average, 99% within 4 days. Quote: "the same day, for 96% of customers; on average, in 1 day; and within 4 days for 99% of customers."</li>
+</ol></div><div id="src-32"><h2>S32. Help with your ID and selfie</h2>
+<ul>
+<li><strong>Publisher:</strong> Chase UK</li>
+<li><strong>URL:</strong> <a href="https://www.chase.co.uk/gb/en/support/proving-your-identity/">https://www.chase.co.uk/gb/en/support/proving-your-identity/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Chase says it does.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A selfie is compared with the ID. Quote: "We'll also need you to take a selfie to compare against your photo ID to confirm that it's really you."</li>
+<li>The advice on a failed match is to keep trying. Quote: "please keep trying"</li>
+</ol></div><div id="src-33"><h2>S33. Joining Chase</h2>
+<ul>
+<li><strong>Publisher:</strong> Chase UK</li>
+<li><strong>URL:</strong> <a href="https://www.chase.co.uk/gb/en/support/joining-chase/">https://www.chase.co.uk/gb/en/support/joining-chase/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Chase says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Age, residence and phone. Quote: "be a resident of the UK only"</li>
+<li>There is a soft credit search. Quote: "we'll do a soft credit search to confirm this"</li>
+<li>Help is available at all hours. Quote: "we're here to help 24/7"</li>
+</ol></div><div id="src-34"><h2>S34. Information about our current account services</h2>
+<ul>
+<li><strong>Publisher:</strong> Chase UK</li>
+<li><strong>URL:</strong> <a href="https://www.chase.co.uk/gb/en/legal/information-about-current-account-services/">https://www.chase.co.uk/gb/en/legal/information-about-current-account-services/</a></li>
+<li><strong>Published:</strong> Covers the period to 30 September 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Same basis as S26.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>96% the same day, 1 day on average, 99% within 6 days. Quote: "the same day, for 96% of customers; on average, in 1 day; and within 6 days for 99% of customers."</li>
+<li>Photo ID and a selfie are required. Quote: "provide us with a picture of valid photo ID (passport, UK driving licence, or EU national identity card) and a selfie"</li>
+</ol></div><div id="src-35"><h2>S35. Barclays Bank Account</h2>
+<ul>
+<li><strong>Publisher:</strong> Barclays</li>
+<li><strong>URL:</strong> <a href="https://www.barclays.co.uk/current-accounts/bank-account/">https://www.barclays.co.uk/current-accounts/bank-account/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Barclays says it does.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Applying in the app takes 10 to 15 minutes. Quote: "Applying for a Barclays Bank Account on the app should take 10 to 15 minutes."</li>
+<li>The app uses the camera and ID. Quote: "Use your phone's camera and ID to confirm who you are."</li>
+<li>It asks for three years of address history and a UK mobile number. Quote: "you'll need proof of identity, three years of address history and a UK mobile number"</li>
+<li>People who cannot use the app can book an appointment. Quote: "you can book an appointment for us to help you apply online"</li>
+<li>Age and residence. Quote: "Be aged 18 or over"</li>
+</ol></div><div id="src-36"><h2>S36. Barclays Basic Current Account</h2>
+<ul>
+<li><strong>Publisher:</strong> Barclays</li>
+<li><strong>URL:</strong> <a href="https://www.barclays.co.uk/current-accounts/basic-account/">https://www.barclays.co.uk/current-accounts/basic-account/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Barclays says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>People without standard ID or a fixed address can book a branch appointment. Quote: "Don't have standard proof of identity"</li>
+</ol></div><div id="src-37"><h2>S37. What do I need to open a bank account?</h2>
+<ul>
+<li><strong>Publisher:</strong> Barclays</li>
+<li><strong>URL:</strong> <a href="https://www.barclays.co.uk/current-accounts/what-do-i-need-to-open-a-bank-account/">https://www.barclays.co.uk/current-accounts/what-do-i-need-to-open-a-bank-account/</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what Barclays says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Branches accept a wider list of ID, such as an HMRC letter. Quote: "HMRC letter from the last 12 months"</li>
+</ol></div><div id="src-38"><h2>S38. Information about our current account services</h2>
+<ul>
+<li><strong>Publisher:</strong> Barclays</li>
+<li><strong>URL:</strong> <a href="https://www.barclays.co.uk/important-information/service-quality-information/">https://www.barclays.co.uk/important-information/service-quality-information/</a></li>
+<li><strong>Published:</strong> Covers the period to 30 September 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Same basis as S26.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>92% the same day, 1 day on average, 99% within 11 days. Quote: "On the same day for 92% of customers On average in 1 day For 99% of customers, within 11 days"</li>
+</ol></div><div id="src-39"><h2>S39. What do you need to open a current account?</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/current-accounts/what-do-you-need-to-open-a-current-account.html">https://www.natwest.com/current-accounts/what-do-you-need-to-open-a-current-account.html</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what NatWest says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>Photo ID and a selfie. Quote: "A selfie to compare with your photo ID"</li>
+<li>Age and residence. Quote: "To apply for an adult current account you must be aged 18+."</li>
+</ol></div><div id="src-40"><h2>S40. Apply without photo ID</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/current-accounts/what-do-you-need-to-open-a-current-account/apply-without-photo-id---natwest.html">https://www.natwest.com/current-accounts/what-do-you-need-to-open-a-current-account/apply-without-photo-id---natwest.html</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what NatWest says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A customer can start without photo ID and send originals within 14 days. Quote: "You can apply for an account with us online without photo ID, but you will need to give us your original documents within 14 days"</li>
+<li>Originals can go to a branch or by post. Quote: "You can post your documents to us."</li>
+</ol></div><div id="src-41"><h2>S41. ID verification with Mitek</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/current-accounts/ID-verification-Mitek-details.html">https://www.natwest.com/current-accounts/ID-verification-Mitek-details.html</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what NatWest says it does.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>An outside supplier, Mitek, runs the document and face checks. Quote: "ID document authentication and facial biometrics"</li>
+<li>People who get stuck can finish in a branch. Quote: "If you are still having trouble getting verified on Mitek you can get support with this in branch."</li>
+</ol></div><div id="src-42"><h2>S42. Select account</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/current-accounts/select_account.html">https://www.natwest.com/current-accounts/select_account.html</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for what NatWest says it does.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>NatWest says you could get an instant decision. Quote: "you could get an instant decision"</li>
+<li>Proof of address may be requested. Quote: "We may also ask for proof of address"</li>
+</ol></div><div id="src-43"><h2>S43. Personal current account FCA service measures</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/servicemeasures-personal">https://www.natwest.com/servicemeasures-personal</a></li>
+<li><strong>Published:</strong> 15 November 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Clear on the page, but 0% the same day sits oddly beside S42. It may reflect how NatWest counts days.</li>
+<li><strong>Used in:</strong> <code>deck</code>, <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The FCA requires banks to publish these figures. Quote: "The Financial Conduct Authority requires us to publish the"</li>
+<li>0% the same day, 1 day on average, 99% within 1 day. Quote: "the same day, for 0% of customers; on average, in 1 day; and within 1 day for 99% of customers"</li>
+</ol></div><div id="src-44"><h2>S44. How long will my account take to open?</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest</li>
+<li><strong>URL:</strong> <a href="https://www.natwest.com/support-centre/help-with-your-product/current-accounts/how-long-will-my-account-take-to-open.html">https://www.natwest.com/support-centre/help-with-your-product/current-accounts/how-long-will-my-account-take-to-open.html</a></li>
+<li><strong>Published:</strong> Undated web page</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> Medium. Undated. It differs from S43 because it counts the whole process.</li>
+<li><strong>Used in:</strong> <code>research/onboarding-comparison.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>A first account applied for online may take up to 10 days. Quote: "the process may take up to 10 days dependent upon the identification you provide whilst applying"</li>
+</ol></div><div id="src-45"><h2>S45. Annual Report 2025: strategic report</h2>
+<ul>
+<li><strong>Publisher:</strong> NatWest Group</li>
+<li><strong>URL:</strong> <a href="https://investors.natwestgroup.com/~/media/Files/R/RBS-IR-V2/annual-reports/ar-2025/strategic-report-2025.pdf">https://investors.natwestgroup.com/~/media/Files/R/RBS-IR-V2/annual-reports/ar-2025/strategic-report-2025.pdf</a></li>
+<li><strong>Published:</strong> February 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High for the fact that NatWest reports it. It covers business customers, not personal accounts.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code>, <code>research/onboarding-comparison.md</code>, <code>strategy/opportunity-map.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>AI-based identification for about one million business customers cut the time from days to minutes. Quote: "We also introduced a new AI-based identification process for approximately one million Commercial &amp; Institutional customers."</li>
+<li>It looks for altered documents. Quote: "AI-based analytics detect potential alterations or manipulation"</li>
+</ol></div><div id="src-46"><h2>S46. Organisations urged to check whether they are making automated decisions</h2>
+<ul>
+<li><strong>Publisher:</strong> ICO</li>
+<li><strong>URL:</strong> <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/organisations-urged-to-check-whether-they-are-making-automated-decisions/">https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/organisations-urged-to-check-whether-they-are-making-automated-decisions/</a></li>
+<li><strong>Published:</strong> 9 December 2026</li>
+<li><strong>Accessed:</strong> 21 December 2026</li>
+<li><strong>Confidence:</strong> High. Regulator statement.</li>
+<li><strong>Used in:</strong> <code>pov/point-of-view.md</code></li>
+</ul>
+<p>Claims taken from it:</p>
+<ol>
+<li>The 2025 Act made automated decisions easier to use lawfully. Quote: "Changes to UK data protection law have made it more straightforward for organisations to innovate responsibly, including by using automation to make decisions without meaningful human involvement."</li>
+<li>Safeguards are still required. Quote: "organisations must have robust safeguards in place"</li>
+</ol></div></article>
+
+</section>
+</main>
+<dialog id="dlg" aria-label="Source"><div id="dlgbody"></div><button class="btn main" id="close">Close</button></dialog>
+<footer><div class="wrap">Bank pages were read on 21 December 2026 and will change. This is not legal or regulatory advice. I used Claude, an AI assistant, to help research, draft and check this pack.<br>Fredrick Ilesanmi</div></footer>
+<script>
+const S=[{"title": "Northgate should use AI to help customers through its checks, and never to refuse them", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Northgate should use AI to help customers through its checks, and never to refuse them AI helps the customer Clear, live help with photos and documents AI helps the reviewer The facts of a case on one page, with links to the evidence AI never refuses Beyond simple rules such as age, a named reviewer decides Advice to the board of Northgate Bank | Fredrick Ilesanmi, independent consultant | December 2026 1", "notes": "The whole recommendation. Northgate Bank is fictional and its figures are invented. This is an independent worked example, not a paid engagement."}, {"title": "Four in ten Northgate applicants do not get an automatic approval", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Four in ten Northgate applicants do not get an automatic approval Source: invented Northgate figures, SPEC.md section 3. 240,000 applications a year. 144,000 67,200 28,800 Approved automatically Sent to manual review Gave up before a decision 40% of applicants wait for a person or leave (invented) Four in five manual reviews end in approval, after a median wait of 3 working days (invented). 2", "notes": "60% approved automatically, 28% sent to manual review, 12% give up before a decision. All invented."}, {"title": "Northgate loses almost seven times as many people to friction as it declines", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Northgate loses almost seven times as many people to friction as it declines Source: invented Northgate figures, SPEC.md section 3. Some leavers will be fraudsters, so not all of these are recoverable. 36,864 5,376 Lost to friction Declined after review 28,800 give up before any decision (invented) 8,064 give up while waiting for review (invented) 53,760 wait for review and are then approved (invented) 3", "notes": "28,800 give up before a decision and 8,064 during review: 36,864 in total against 5,376 declined. 36,864 / 5,376 = 6.9. All invented."}, {"title": "Banks look alike on easy cases and differ on the slower ones", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Banks look alike on easy cases and differ on the slower ones Sources: S26, S31, S34, S38. NatWest reports 0% and 1 day [S43], which appears to count days differently, so it is left out. Account number the same day, % of customers Days until 99% of customers have one 96% 96% 94% 92% Starling Chase UK Monzo Barclays 4 6 5 11 Starling Chase UK Monzo Barclays These figures only cover customers with complete paperwork. I found no bank that publishes how long the difficult cases take. 4", "notes": "These are the banks' own published service figures. The clock starts once the bank has everything it asked for, so harder cases are not included. Source numbers refer to research/sources.md."}, {"title": "The rules allow AI in onboarding and leave the bank accountable", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. The rules allow AI in onboarding and leave the bank accountable Sources: S1, S2, S4, S5, S8, S9, S11. This is not legal advice. 1 FCA No new rules for AI. Existing duties apply, and firms answer for the AI they buy as well as the AI they build [S1, S2] 2 Money laundering law Every customer must be identified and verified. If the checks cannot be finished, the relationship cannot start [S4, S5] 3 Automated decisions Significant decisions made without a person need safeguards. The ICO lists bank account access as an area to consider [S8, S9] 4 Face data A bank that relies on consent has to offer a suitable alternative [S11] 5", "notes": "S1 FCA June 2026. S2 FCA good practice October 2026. S4 and S5 Money Laundering Regulations. S8 Data (Use and Access) Act 2025. S9 ICO December 2026. S11 ICO biometric guidance, under review."}, {"title": "Three of the eight AI ideas deserve money now", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Three of the eight AI ideas deserve money now My scoring. Priority = value + feasibility + (6 - risk), out of 15. Full reasoning in strategy/opportunity-map.md. Opportunity Value Feasibility Risk Priority Decision Live help with ID photos and video 5 4 2 13 Fund first Case summaries for reviewers 4 4 2 12 Fund first Choosing finished cases to double-check 3 4 2 11 Fund first Reading ID and spotting forgeries 4 4 3 11 Second wave Matching a face to an ID 4 4 4 10 Keep, add another route Answering questions during application 3 4 3 10 Second wave, narrow Flagging likely fraud and money mules 4 3 4 9 Test quietly first Sorting name-screening alerts 3 3 4 8 Later 6", "notes": "Two further opportunities, eligibility and extra-check triggers, are better done with plain rules and are on slide 8."}, {"title": "The first three AI uses all support a person", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. The first three AI uses all support a person Sources: S27, S2. Handling times and savings are invented Northgate figures. Monzo does not say its improvement used AI. For the customer Live help with ID photos Says what is wrong while the phone is still in the hand, and offers another route after repeated failures. Monzo cut identity video errors by 73% with clearer feedback [S27] For the reviewer Case summaries Puts the facts on one page with links to the evidence. Makes no recommendation. 10 minutes saved a case would free 11,200 hours a year (invented) For the quality checker Choosing cases to double- check Points to finished cases most likely to hold a mistake. At least half the sample stays random. The FCA has seen reviewers accept AI output with too little scrutiny [S2] 7", "notes": "Case summaries: 67,200 reviews x 10 minutes saved = 11,200 hours, x 28 pounds = 313,600 pounds. All invented and dependent on the assumed 10 minute saving."}, {"title": "In two places, plain rules beat AI", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. In two places, plain rules beat AI Source: S6. Scores are my judgement. Rules are still automation, so the bank should check which safeguards apply [S9]. Is the applicant eligible? Age, residence and existing accounts can be looked up. A rule gives the same answer every time. 13 Plain rules 7 AI model Who must have extra checks? The law names cases such as politically exposed persons [S6]. Usually catching them is not good enough. 13 Plain rules Out AI model, risk score 5 8", "notes": "Eligibility: rules 13, AI 7. Extra checks: rules 13, AI ruled out because its risk score is 5."}, {"title": "Five decisions must stay with a person", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Five decisions must stay with a person Sources: S9, S19, S20. Job titles are invented. 1 Refuse after review Trained reviewer 2 Approve a case sent to review Trained reviewer 3 Close a possible sanctions match Sanctions analyst 4 Report suspicious activity Money laundering reporting officer 5 Change a review rule Money laundering reporting officer Making review real • One case in ten is judged before the AI summary is shown • Reviewers write reasons in their own words • Nobody has a target for agreeing with the system 9", "notes": "S19: a name match is not necessarily a true match. S20: suspicious activity reports. S9: human involvement has to be meaningful, and sampling does not make unchecked decisions human ones."}, {"title": "Every control needs one owner and a trigger for action", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. Every control needs one owner and a trigger for action Source: S16. Job titles are invented and triggers are proposals. All ten controls are in strategy/target-operating-model.md. Control Owner Proposed trigger Results split by customer group Head of Model Risk A group fails 1.25 times as often as average Reviewer and AI disagreement Head of Model Risk Below 2% or above 15% Alarm for unusual silence Chief Technology Officer No sanctions alerts for 24 hours Planted test cases Head of Financial Crime Operations Any planted case is missed Other routes in Head of Customer Support Wait is more than twice that of the app Why silence matters: a set-up fault meant Starling's screening raised no sanctions alerts for individual customers for seven months [S16]. 10", "notes": "Starling: the screening fault ran from July 2017 to January 2023, and no individual customer sanctions alerts were produced between 1 July 2022 and 30 January 2023. Starling has since set up programmes to put this right [S15]."}, {"title": "The work fits into 12 months, with a stop or go decision after each phase", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. The work fits into 12 months, with a stop or go decision after each phase Baselines are invented and targets are proposals. Full exit tests are in strategy/target-operating-model.md. Months 1 to 3 Measure and tidy Find where people leave. Rewrite messages. Remove weak rules. No AI yet. Go if Referrals fall from 28% to 25% (28% invented) Months 4 to 6 Test small Photo help for one in ten. Summaries for eight reviewers. Go if Failed photos fall 20%, with no group left behind Months 7 to 9 Extend or stop Roll out what passed. Start a narrow question assistant. Go if People giving up fall from 12% to 10% (12% invented) Months 10 to 12 Settle and check Hand over to the teams. Internal Audit reviews. Practise switching off. Go if No serious audit gap, and switch-off within a day 11", "notes": "Phase 1 uses no AI. Targets: referrals from 28% to 25%; abandonment from 12% to 10%, about 4,800 more people reaching a decision a year (invented)."}, {"title": "The board needs to make three decisions now", "text": "Worked example. Northgate Bank is fictional and all Northgate figures are invented. The board needs to make three decisions now 1 Adopt one policy AI never refuses a Northgate customer. Beyond simple rules such as age, a named person decides. 2 Approve phase 1 Three months to measure the losses, rewrite the messages and clear out old rules, with no AI spending. 3 Name one accountable owner The Chief Operating Officer holds the budget and every stop or go decision up to month 9. The board takes the last one. 12", "notes": "Cost is not shown because it needs Northgate's own numbers. Phase 1 is mostly staff time and can start without buying anything."}],$=i=>document.getElementById(i);let n=0;
+const src=i=>'slides/'+String(i+1).padStart(2,'0')+'.webp';
+S.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1)+': '+s.title);b.innerHTML='<img loading="lazy" alt="" src="'+src(i)+'">';b.onclick=()=>show(i);$('thumbs').append(b)});
+function show(i){n=Math.max(0,Math.min(S.length-1,i));$('slide').src=src(n);$('slide').alt=S[n].text;$('count').textContent=(n+1)+' of '+S.length;$('notes').textContent=S[n].notes?'Notes: '+S[n].notes:'';$('prev').disabled=!n;$('next').disabled=n==S.length-1;[...$('thumbs').children].forEach((b,k)=>b.setAttribute('aria-current',k==n));if(n<S.length-1)new Image().src=src(n+1)}
+$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);$('slide').onclick=()=>show(n+1);
+if(!document.fullscreenEnabled)$('full').hidden=true;$('full').onclick=()=>$('stage').requestFullscreen();
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function open(id){tabs.forEach(t=>{const on=t.dataset.doc==id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('doc-'+t.dataset.doc).hidden=!on})}
+tabs.forEach((t,i)=>{t.onclick=()=>{open(t.dataset.doc);history.replaceState(null,'','#doc-'+t.dataset.doc)};t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.stopPropagation();const x=tabs[(i+d+tabs.length)%tabs.length];x.click();x.focus()}}});
+addEventListener('keydown',e=>{if($('dlg').open||e.altKey||e.metaKey||e.ctrlKey)return;const r=$('slides').getBoundingClientRect();if(!document.fullscreenElement&&(r.bottom<100||r.top>innerHeight))return;if(e.key=='ArrowRight')show(n+1);if(e.key=='ArrowLeft')show(n-1)});
+document.addEventListener('click',e=>{const c=e.target.closest('.cite');if(c){e.preventDefault();$('dlgbody').innerHTML=$('src-'+c.dataset.s).innerHTML;$('dlg').showModal();$('dlg').scrollTop=0}});
+$('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+$('pptbtn').onclick=()=>{const p=$('ppt'),o=p.hidden;p.hidden=!o;$('pptbtn').setAttribute('aria-expanded',o);if(o&&!p.querySelector('iframe')){const f=document.createElement('iframe');f.title='PowerPoint viewer';f.allowFullscreen=true;f.src='https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent('https://fzinoo1.github.io/ai-onboarding-strategy-pack/deck/northgate-ai-onboarding.pptx');p.append(f)}if(o)p.scrollIntoView({block:'nearest'})};
+function route(){const h=location.hash.slice(1);if(/^slide-\d+$/.test(h)){show(+h.slice(6)-1);$('slides').scrollIntoView()}else if(h.startsWith('doc-')&&$(h)){open(h.slice(4));$('read').scrollIntoView()}}
+addEventListener('hashchange',route);show(0);open('pov');route();
+</script>
+</body></html>
